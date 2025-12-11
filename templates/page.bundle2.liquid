@@ -1,0 +1,225 @@
+{% layout 'landers' %}
+<head>
+  <link href="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.js"></script>
+  <script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+  <script type="application/javascript">(function(w,d,t,r,u){w[u]=w[u]||[];w[u].push({'projectId':'10000','properties':{'pixelId':'10118114'}});var s=d.createElement(t);s.src=r;s.async=true;s.onload=s.onreadystatechange=function(){var y,rs=this.readyState,c=w[u];if(rs&&rs!="complete"&&rs!="loaded"){return}try{y=YAHOO.ywa.I13N.fireBeacon;w[u]=[];w[u].push=function(p){y([p])};y(c)}catch(e){}};var scr=d.getElementsByTagName(t)[0],par=scr.parentNode;par.insertBefore(s,scr)})(window,document,"script","https://s.yimg.com/wi/ytc.js","dotq");</script>
+</head>
+
+<div id="snackbar">
+  <img class="snackImg" src="{{ 'aqua-1-3.png' | asset_url }}" alt="patch"/>
+  <div class="snackText">Someone from <span id="cityId"></span>, just purchased Signal Relief.</div>
+</div>
+
+<div class="advertHeader">ADVERTORIAL</div>
+
+<div class="webGrid">
+  <img class="blueSmall" src="{{ 'image4.png' | asset_url }}" alt="blue"/>
+  <div class="webTitle">
+    <div class="bundleTitle">Introducing the world’s first Pain Relief Bio Antennae.</div>
+    <div class="bundleTitleTwo">Feel Pain Relief within Seconds.</div>
+  </div>
+  <div class="videoGrid">
+
+    <div class="containerC">
+      <div id="carousel" class="carousel slide">
+        <div class="carousel-inner">
+          <div class="item active">
+            <iframe class="bundleVideo" src="https://www.youtube.com/embed/0brNJDZrjcg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="item">
+            <img src="{{ 'ci1.jpg' | asset_url }}" alt=""/>
+          </div>
+          <div class="item">
+            <img src="{{ 'ci2.jpg' | asset_url }}" alt=""/>
+          </div>
+          <div class="item">
+            <img src="{{ 'ci3.jpg' | asset_url }}" alt=""/>
+          </div>
+        </div>
+      </div> 
+      <div class="clearfix">
+        <div id="thumbcarousel" class="carousel slide" data-interval="false">
+          <div class="carousel-inner">
+            <div class="item active">
+              <div data-target="#carousel" data-slide-to="0" class="thumb"><img src="{{ 'ciVid.jpg' | asset_url }}" alt=""/></div>
+              <div data-target="#carousel" data-slide-to="1" class="thumb"><img src="{{ 'ci1.jpg' | asset_url }}" alt=""/></div>
+              <div data-target="#carousel" data-slide-to="2" class="thumb"><img src="{{ 'ci2.jpg' | asset_url }}" alt=""/></div>
+              <div data-target="#carousel" data-slide-to="3" class="thumb"><img src="{{ 'ci3.jpg' | asset_url }}" alt=""/></div>
+            </div>
+          </div>
+          <a class="left carousel-control" href="#thumbcarousel" role="button" data-slide="prev">
+            <span class="glyphicon glyphicon-chevron-left"></span>
+          </a>
+          <a class="right carousel-control" href="#thumbcarousel" role="button" data-slide="next">
+            <span class="glyphicon glyphicon-chevron-right"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="webSubTitle">
+        Pain. If you’ve experienced it—acute or chronic, from an illness, injury, or even an unknown cause—you 
+        know how disruptive it can be. Pain affects your mobility, sleep, mood, appetite, stress levels, 
+        energy...it can disrupt everything in your day-to-day life. But what if there were a simple way to 
+        disrupt the pain itself? 
+      </div>
+      <div class="webSubTitle">
+        Signal Relief™ offers a new, non-invasive, non-medicated pain patch that uses proprietary technology 
+        to do exactly that. The nano-capacitators embedded in the triangular patch disrupt pain signals as 
+        they travel to your brain, providing relief within minutes.
+      </div>
+      <div class="blueSubTitleTwo">It’s easy to use!</div>
+      <li>
+         The triangle shape makes it comfortable and flexible for your body’s contours, and we offer two sizes 
+        to accommodate placement on different areas of the body.
+      </li>
+      <li>
+        It’s 100% safe with no side effects, drug- and chemical-free, and has no wires, batteries, magnets, or copper.
+      </li>
+      <li>
+        It’s waterproof and reusable!
+      </li>
+      <li>
+        Attach the patch to your body or clothing with the included adhesive patch, or just hold it on (it can work through your clothes!).
+      </li>
+    </div>
+  </div>
+  <div class="orangeBuyBtn" onclick="scrollPatches()">Get Signal Relief Now!</div>
+  <div class="orangeBuyBtnMobile" onclick="scrollMobile()">Get Signal Relief Now!</div>
+  <div class="blueWebTitle">Thousands of Satisfied Customers!</div>
+  <div class="checkGrid">
+    <div class="topS">
+      <img class="greenCheck" src="{{ 'layer-530.png' | asset_url }}" alt="Green Check"/>
+      <p class="greenText">WORKS IN MINUTES</p>
+
+      <img class="greenCheck checkSmall" src="{{ 'layer-530.png' | asset_url }}" alt="Green Check"/>
+      <p class="greenText textSmall">PROMOTES WELLNESS</p>
+    </div>
+    
+    <div class="middleS">
+      <img class="greenCheck" src="{{ 'layer-530.png' | asset_url }}" alt="Green Check"/>
+      <p class="greenText">DRUG & CHEMICAL FREE</p>
+      
+      <img class="greenCheck checkSmall" src="{{ 'layer-530.png' | asset_url }}" alt="Green Check"/>
+      <p class="greenText textSmall">RECOVER FASTER</p>
+    </div>
+  </div>
+  <div class="blueWebTitleSmall">Here’s Why Customers Love Signal Relief…</div>
+  <div class="leftStarGrid">
+    <div class="starWeb">
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <div class="reviewName">M. Spasky</div>
+    </div>
+    <div>
+      <div class="custReviewTitle">“TRULY AMAZING!”</div>
+      <div class="custReviewText">
+        Sometimes, when you say amazing…it could resonate with unbelievable and not real. But it’s real, it solve in few minutes a old 
+        and bad pain with my shoulder. I’ve also tested with a pain with my lower abdomen: it’s working very well. My wife tested with a 
+        shoulder pain: it works again. As I’m an retired Electronic Engineer, I understand the operating mode and validate it in concept 
+        mode and in real life mode. This product is truly AMAZING!
+      </div>
+    </div>
+  </div>
+  <div class="rightStarGrid">
+    <div>
+      <div class="custReviewTitle">“I’M A BELIEVER!!!”</div>
+      <div class="custReviewText">
+        I have suffered with bone on bone arthritis, hip replacement, back and knee pain for several years. I got so bad I was planning my 
+        life around it. Never plan anything after lunch because my pain would be to bad. Fearing losing my job for so many call outs. 
+        1st day with this patch I worked all day, when to the grocery store and did a walking workout. I am looking forward to a good 
+        night’s sleep without having to turn every few min.
+      </div>
+    </div>
+    <div class="starWeb">
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <div>P. Gibbons</div>
+    </div>
+  </div>
+  <div class="leftStarGrid">
+    <div class="starWeb">
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <div>Susan R Merrill</div>
+    </div>
+    <div>
+      <div class="custReviewTitle">“FINALLY SOME RELIEF!”</div>
+      <div class="custReviewText">
+        I have had hip and back pain on my right side for almost 8 years. After 8 years of not being able to sleep on my left side, I 
+        am finally able to do so with the nCap patch. I can ride in the car comfortably, now, as well. I also have tendinitis in my 
+        elbows and some shoulder pain. The patches help with those as well. I have been on many anti-inflammatories over the years and 
+        have tried natural remedies, also. This is by far the most effective pain relief I have found and I don’t have to take any pain 
+        medications now. I just use my patches. They really are remarkable.
+      </div>
+    </div>
+  </div>
+  <div class="rightStarGrid">
+    <div>
+      <div class="custReviewTitle">“IT WORKS!!”</div>
+      <div class="custReviewText">
+        Super impressed with this product. I was a little sckeptical at first, but I have loved this product and use it everyday for 
+        a variety of pain areas and have seen significant decrease in pain.
+      </div>
+    </div>
+    <div class="starWeb">
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+      <div>Shawna</div>
+    </div>
+  </div>
+  
+  <div id="patchesGroup">
+    <div class="getYoursHeader">The Pain Relief You’ve Been Waiting For</div>
+    <div class="getYoursText">
+      Bundles are individually packaged & now on sale!
+    </div>
+    <div id="scrollMobile" class="whiteOne"></div>
+    <img class="redRibbon" src="{{ 'ribbon1.svg' | asset_url }}" alt="ribbon"/>
+    <div class="blueUnder"></div>
+    <div class="blueOutline"></div>
+    <img class="greenRibbon" src="{{ 'ribbon2.svg' | asset_url }}" alt="ribbon"/>
+    <div class="whiteThree"></div>
+    <div class="bundleGrid">
+      {% for product in collections.bundle.products limit:6 %}
+      <div class="bundleItemDiv">
+        <div class="bundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+        {% for image in product.images %}
+        <img class="patchImg" src="{{ image.src | product_img_url: 'medium' }}">
+        {% endfor %}
+        <div class="bundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div>
+        
+        <div class="bundlePriceDiv">{{ product.price | money }}</div>
+
+        <form class="bundleForm" method="post" action="/cart/add">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+          <input type="submit" value="Order Now" class="orderBtn" />
+        </form>
+
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="bundleBadgesDiv">
+    <img class="bundleBadges" src="{{ 'moneyBackBar.png' | asset_url }}" alt="badges"/>
+  </div>
+  <div class="faqBundle">
+    <div class="bundleFaqText">Have a Question?</div>
+    <a class="faqLink" href="/#faq">See Our FAQs</a>
+  </div>
+  
+</div>

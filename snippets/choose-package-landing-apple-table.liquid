@@ -1,0 +1,222 @@
+<div id="find-your-fit" class="product-table-container">
+   <div class="getYoursHeaderNew">Not sure which patch to purchase? Find your fit.</div>
+   <div class="getYoursTextNew">
+      {% comment %} Bundles are individually packaged & now on sale! {% endcomment %}
+   </div>
+
+   <div class="product-table">
+      {% for product in thecollection limit:3 %}
+      <div class="product-column">
+
+
+         {% for image in product.images limit:1 %}
+         <img class="product-image-table {{ product.url | slug }}" src="{{ image.src | product_img_url: 'medium' }}" >
+         {% endfor %}
+         <div class="">
+            <div class="newBundleTitleItem" href="{{ product.url | within: collection }}" style="text-align: center;">{{ product.title }}</div>
+            <div class="sticky-top">
+               <div class="big-radios color-circles patchColorPickerContainer">
+                  {% for variant in product.variants limit:2 %}
+                  <label for="{{ variant.option1 }}patch{{ variant.id }}" class="color-radio-label">
+                     <div class="extraText {{ variant.option1 }}">{{ variant.option1 }}</div>
+                     {% capture imgsource %}var{{ variant.option1 }}.png{% endcapture %}
+                     <!-- <img src="{{ variant | img_url: '250x250' }}"> -->
+                     <input type="radio" id="{{ variant.option1 }}patch{{ variant.id }}" name="patchcolor"
+                        value="{{ variant.id }}" data-total="{{ variant.price | money}}" autocomplete="off">
+                  </label>
+                  {% endfor %}
+               </div>
+            
+
+               <form method="post" action="/cart/add" onclick="checkOneB1()">
+                  <input type="hidden" name="id" id="submitvariantid" value="{{ product.variants.first.id }}" class="variant-value" />
+                  <input type="submit" value="Order Now" class="orangeCheckoutBtn" onclick="cartHop()" />
+               </form>
+            </div>
+
+            
+            <div class="newBundleDesc" href="{{ product.url | within: collection }}">
+               {{ product.description }}
+
+            </div>
+            <div style="text-align: center;">
+               {% if product.compare_at_price %}
+               <!-- <div class="compareAtPrice">Normally <del>{{ product.compare_at_price_min | money_without_trailing_zeros
+                     }}</del></div> -->
+               {% endif %}
+               <div class="newBundlePriceDiv">Only <span class="product-price">{{ product.price | money }}</span>
+               </div>
+               <div class="newBundleDescTruck">Free USA Shipping</div>
+            </div>
+            {% comment %} <div class="greenPercent">You Save 18%</div> {% endcomment %}
+            
+
+         </div>
+      </div>
+
+      {% endfor %}
+
+      
+   </div>
+   <div style="padding: 20px; font-size: 12px;"><p>NOTE: While the 3.5” is more comfortable for providing relief for these areas, the patch itself contains a lower concentration of our patented technology. The 3.5” patch is not a substitute for the larger 4.5” Signal Relief patch. If you have more general discomfort or your daily aches are more intense and/or in larger areas, we recommend purchasing the 4.5” patch.</p></div>
+</div>
+
+
+
+
+<script>
+   // Showing the color picker div
+   
+
+   var patchColorPickers = document.querySelectorAll(".color-circles");
+   var newBundleItemDivs = document.querySelectorAll(".newBundleItemDiv");
+   var variant = document.getElementById("submitvariantid");
+   var submitButtons = document.querySelectorAll(".orangeCheckoutBtn");
+
+   var colorSelectorRadios = document.querySelectorAll(".color-radio-label input[type=radio]");
+   colorSelectorRadios.forEach((el) => {
+      el.addEventListener('change', checkedLabel);
+   });
+
+
+   function activateSubmit() {
+
+      if (variant.value) {
+         submitButtons.forEach((el) => {
+            console.log(variant);
+            el.innerHTML = "Order Now";
+            el.value = "Order Now";
+            el.classList.remove("inactive");
+         })
+
+      }
+   }
+
+   function showColorPicker(e) {
+      let targetIndex = e.target.dataset['productIndex'];
+      patchColorPickers.forEach((el) => {
+         el.hidden = true;
+      })
+      newBundleItemDivs.forEach((el) => {
+         el.classList.add('inactive');
+      })
+      let currentColorPicker = document.getElementById("colorPickerProduct" + targetIndex);
+      newBundleItemDivs[targetIndex].classList.remove('inactive');
+
+      patchcolor.price = e.target.parentNode.querySelector(".product-price").innerHTML;
+
+      currentColorPicker.hidden = !currentColorPicker.hidden;
+      currentColorPicker.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById("checkoutOneBlue").style.display = "flex";
+   }
+
+   
+
+   function checkedLabel(e) {
+      colorSelectorRadios.forEach((el) => {
+         el.parentNode.classList.remove('checked');
+      });
+      e.target.parentNode.classList.add('checked');
+      // document.getElementById("checkoutOneBlue").scrollIntoView({ behavior: 'smooth' });
+      activateSubmit();
+   }
+
+   class PatchColor {
+
+      constructor() {
+         this.radiobtns;
+         this.activeColor;
+         this.subPrice = "$150.00";
+         this.checkoutContainerNames = ['checkoutOneBlue',
+            'checkoutOneWhite',
+            'checkoutThreeBlue',
+            'checkoutThreeWhite',
+            'checkoutFiveBlue',
+            'checkoutFiveWhite',
+            'variant-value'];
+         this.hiddenIDs = document.querySelectorAll(".variant-value");
+         this.totalContainers = document.querySelectorAll(".checkoutTotal");
+         this.checkoutContainers = [];
+         this.setupPatchColorPicker();
+
+         // this.orderNowButtons.forEach((el) => {
+         //    el.addEventListener('click', (event) => { this.updateCheckout() });
+         // });
+         // console.log(this.orderNowButtons);
+         // this.orderNowButtons[0].click();
+      }
+
+      set price(val) {
+         this.subPrice = val;
+         this.updateCheckout();
+
+      }
+      choosePatchColor(e) {
+         this.activeColor = e.target.value;
+         this.subPrice = e.target.dataset.total;
+         // console.log(this);
+
+         this.updateCheckout();
+      }
+
+      getPatchColor() {
+         return this.activeColor;
+      }
+
+      setupPatchColorPicker() {
+         this.radiobtns = document.querySelectorAll(".patchColorPickerContainer input[type='radio']");
+         this.radiobtns.forEach((e) => {
+            e.addEventListener('change', (event) => this.choosePatchColor(event));
+         });
+
+         this.checkoutContainerNames.forEach((e) => {
+            this.checkoutContainers.push(document.getElementById(e));
+         });
+         this.updateCheckout();
+
+
+      }
+
+      submitForm(e) {
+         e.preventDefault();
+         console.log(e);
+      }
+
+      updateCheckout() {
+         this.hiddenIDs.forEach((e) => {
+            e.value = this.activeColor;
+         });
+         
+
+         this.totalContainers.forEach((e) => {
+            e.innerHTML = `Total: ${this.subPrice}`;
+         })
+         // ajaxify cart doesn't work with template literals
+         /* let output = `
+             <div class="checkoutTotal">Total: ${ this.subPrice } </div>
+             <form method="post" action="/cart/add" onclick="checkOneB1()">
+               <input type="hidden" name="id" value="${ this.activeColor }" />
+               <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+             </form>
+         `*/
+
+         /*this.checkoutContainers.forEach((e) => {
+           e.innerHTML = output;
+         });*/
+
+      }
+   }
+   var patchcolor = new PatchColor();
+   console.log(colorSelectorRadios);
+   colorSelectorRadios[2].click();
+
+
+
+   // var productColumns = document.querySelectorAll(".product-column");
+
+   // function autoSelectColorNearButton(variantid) {
+   //    let variants = productColumns;
+
+   // }
+   
+</script>

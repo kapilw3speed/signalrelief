@@ -1,0 +1,772 @@
+{% layout 'landers' %}
+
+<head>
+  <link href="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.js"></script>
+  <script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0097/9137.js" async="async"></script>
+  <script type="application/javascript">(function(w,d,t,r,u){w[u]=w[u]||[];w[u].push({'projectId':'10000','properties':{'pixelId':'10118114'}});var s=d.createElement(t);s.src=r;s.async=true;s.onload=s.onreadystatechange=function(){var y,rs=this.readyState,c=w[u];if(rs&&rs!="complete"&&rs!="loaded"){return}try{y=YAHOO.ywa.I13N.fireBeacon;w[u]=[];w[u].push=function(p){y([p])};y(c)}catch(e){}};var scr=d.getElementsByTagName(t)[0],par=scr.parentNode;par.insertBefore(s,scr)})(window,document,"script","https://s.yimg.com/wi/ytc.js","dotq");</script>
+  <title>Welcome to Signal Relief -Official Website - Nanotech pain relief patch</title>
+</head>
+
+<link rel="stylesheet" type="text/css" href="{{ 'bundle4.scss' | asset_url }}">
+
+<div id="snackbar">
+  <img class="snackImg" src="{{ 'aqua-1-3.png' | asset_url }}" alt="patch"/>
+  <div class="snackText">Someone from <span id="cityId"></span>, just purchased Signal Relief.</div>
+</div>
+
+<div class="popupNew" id="closeX">
+  <div class="popupText">
+    <div class="leftPop">
+      <!--       <div class="specialText">Special Offer:</div> -->
+      <!--       <div class="fiftyGrid">
+<div class="fifty">50</div>
+<div class="percentOff">%<br>OFF!</div>
+</div> -->
+      <img class="spOf" src="{{ 'specialOffPic.svg' | asset_url }}" alt=""/>
+      <img class="popImg" src="{{ 'popImg.png' | asset_url }}" alt="patch"/>
+    </div>
+    <div class="rightPop">
+      <div class="popBorder">
+        <div class="actNow">Act Now and Get…</div>
+        <div class="addOne">One More for 50% OFF!</div>
+         <div class="valueTextCart">$149 Value</div>
+        <!-- <img class="retailScratch" src="{{ 'retailPrice.svg' | asset_url }}" alt=""/> -->
+        <div class="specialPrice">Special Add-on Price</div>
+        <div class="sp">$74.50</div>
+      </div>
+      <div class="addNewPatch">
+        {% for product in collections.b1.products limit:1 %}
+        <form method="post" action="/cart/add" onclick="cartHop()">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+          <input type="submit" value="YES, I WANT THIS!" class="savingsBtnGreen"/>
+        </form>
+        {% endfor %}   
+      </div>
+      <div class="dontWantPop" onclick="location.href='/cart';">No, I Don't Want This Offer.</div>
+    </div>
+    <button class="closeBtn" onclick="location.href='/cart';">X</button>
+  </div>
+</div>
+
+<div class="darkBorder">
+  <div class="newGrid">
+    <!--     <div class="advertHeader"></div> -->
+    <img class="blueLogoSmall" src="{{ 'logoBlue.svg' | asset_url }}" alt="logo"/>
+    
+    <div class="webTitle">
+<!--       <div class="blackFriday">BLACK FRIDAY EXCLUSIVE OFFER: UP TO 40% OFF</div> -->
+      <div class="bundleTitleFour">Our Nanotech Patch Blocks<br>Your Pain in Seconds!</div>
+      <div class="subFour"><strong>The most advanced</strong> pain relief patch in the world back in stock!</div>
+    </div>
+    <div class="videoGrid">
+      <div class="containerC">
+        <div>
+          <div id="carousel" class="carousel slide">
+            <div class="carousel-inner">
+              <div class="item active">
+                <!--               <video id="gifVide" class="bundleVideo">
+<source src="https://youtu.be/0brNJDZrjcg" type="video/mp4">
+Your browser does not support the video tag.
+</video> -->
+                <img id="gifClick" onclick="gifClick()" src="{{ 'lander.gif' | asset_url }}" alt=""/>
+                <iframe id="gifVideo" class="bundleVideo" src="https://www.youtube.com/embed/0brNJDZrjcg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="item">
+                <img src="{{ 'blueAndWhitePatch.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'ci1.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'ci2.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'ci3.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/qRWxGvdWSE0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="item">
+                <img src="{{ 'SignalStillsProofs-141.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'SignalStillsProofs-52.jpg' | asset_url }}" alt=""/>
+              </div>
+            </div>
+          </div> 
+          <div class="clearfix">
+            <div id="thumbcarousel" class="carousel slide" data-interval="false">
+              <div class="carousel-inner">
+                <div class="item active thumbGrid">
+                  <div data-target="#carousel" data-slide-to="0" class="thumb gridImg"><img src="{{ 'manPlay.png' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="1" class="thumb gridImg"><img src="{{ 'blueAndWhitePatch.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="2" class="thumb gridImg"><img src="{{ 'ci1.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="3" class="thumb gridImg"><img src="{{ 'ci2.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="4" class="thumb gridImg"><img src="{{ 'ci3.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="5" class="thumb gridImg"><img src="{{ 'patchPlay.png' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="6" class="thumb gridImg"><img src="{{ 'SignalStillsProofs-141.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="7" class="thumb gridImg"><img src="{{ 'SignalStillsProofs-52.jpg' | asset_url }}" alt=""/></div>
+                </div>
+              </div>
+              <a class="left carousel-control" href="#thumbcarousel" role="button" data-slide="prev">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+              </a>
+              <a class="right carousel-control" href="#thumbcarousel" role="button" data-slide="next">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="greenBuyBtnMobile m2" onclick="scrollMobile()"><strong>Buy Signal Now!</strong></div>
+        <div class="bulletTextSecSmall">
+          <div class="blueSubTitleNew">Pain ruins your life, so get rid of it.</div>
+          <div class="webSubTitleNew">
+            Recapture what pain has taken from you. Our patented nano-capacitors interact with the electrical signals in your body to eliminate pain and reduce inflamation.
+          </div>
+          <div class="blueSubTitleNew">
+            GET YOURS TODAY RISK FREE! – 90 Day Money Back Guarantee
+          </div>
+        </div>
+
+        <div class="hammondDiv">
+          <img class="hammondPic" src="{{ 'mikeOutdoors_1.png' | asset_url }}" alt=""/>
+          <div class="hammondText">
+            “We believe in our patch and will stand behind it. If Signal does not eliminate your pain, send it back and we will refund every penny that you spent on it, no questions asked.”
+          </div>
+          <img class="dayAsset" src="{{ '30dayAsset.svg' | asset_url }}" alt="30"/>
+          <div class="founderText">Mike Hammond, Founder</div>
+        </div>
+      </div>
+
+      <div class="bulletTextSec">
+        <div class="textOnLarge">
+          <div class="blueSubTitleNew">Pain ruins your life, so get rid of it.</div>
+          <div class="webSubTitleNew">
+            Recapture what pain has taken from you. Our patented nano-capacitors interact with the electrical signals in your body to eliminate pain and reduce inflamation.
+          </div>
+          <div class="blueSubTitleNew">
+            GET YOURS TODAY RISK FREE! – 90 Day Money Back Guarantee
+          </div>
+        </div>
+        <li>
+          <strong>Most Cost Effective Pain Remedy</strong> – Signal Relief can be worn over and over, day after day, without losing functionality. You’ll be 
+          saving on every pill you NO LONGER need. No other pain relief product offers so much value for a one-time purchase!
+        </li>
+        <li>
+          <strong>Immediate Pain Relief</strong> – Place this patch wherever you feel pain and experience relief in less than 60 seconds.
+        </li>
+        <li>
+          <strong>100% Drug-Free & Zero Side Effects</strong> – Unlike medications, Signal Relief is completely non-invasive, it adds zero drugs, 
+          zero electricity, zero anything into your body.
+        </li>
+        <li>
+          <strong>Groundbreaking Technology</strong> Signal Relief is powered by your body’s natural energy. It utilizes patented “Neuro Capacitive Coupling” 
+          technology in a thin, reusable patch. It can filter the pain, inflammation and stress signals, allowing your body to function properly.
+        </li>
+        <li>
+          <strong>Best Guarantee in the Business</strong> – You have 90 days to wear the patch and experience it’s magic. If this patch doesn’t eliminate your 
+          pain and give you your life back, please return it for a <strong>100% refund, no questions asked</strong>. We guarantee the effectiveness of the patch for 365 days.
+        </li>
+        <li>
+          <strong>One Year Warranty!</strong> – 365 days of pain free use! If anything happens to this “miracle” pain blocking patch, we’ll warranty it for you!
+        </li>
+        <li>
+          <strong>Waterproof and Adaptable</strong> – Signal’s unique triangular shape is designed to fit the various contours of your body while you maintain an 
+          active lifestyle. Wash it, swim with it, even wear it during a workout; it’s very durable and designed to handle any physical activity or weather condition.
+        </li>
+      </div>
+      <div class="greenBuyBtnMobile" onclick="scrollMobile()"><strong>Buy Signal Now!</strong></div>
+      <div class="greenBuyBtn" onclick="scrollPatches()"><strong>Buy Signal Now!</strong></div>
+    </div>
+    <div class="safeGrid">
+      <img class="usaSafe" src="{{ 'newGGrid.svg' | asset_url }}" alt="Green Check"/>
+      <img class="usaMobile" src="{{ 'usaMobile.svg' | asset_url }}" alt="Green Check"/>
+    </div>
+    <div class="webTitleNew">Here’s Why People Love Signal...</div>
+    <div class="reviewBlock">
+      <div class="leftStarGridNew">
+        <div class="starWebLeft">
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <div class="reviewName">M. Spasky</div>
+        </div>
+        <div>
+          <div class="custReviewTitleNew">“TRULY AMAZING!”</div>
+          <div class="custReviewTextNew">
+            Sometimes, when you say amazing…it could resonate with unbelievable and not real. But it’s real, it solve in few minutes a old 
+            and bad pain with my shoulder. I’ve also tested with a pain with my lower abdomen: it’s working very well. My wife tested with a 
+            shoulder pain: it works again. As I’m an retired Electronic Engineer, I understand the operating mode and validate it in concept 
+            mode and in real life mode. This product is truly AMAZING!
+          </div>
+        </div>
+      </div>
+      <div class="leftStarGridNew">
+        <div class="starWebLeft">
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <div class="reviewName">P. Gibbons</div>
+        </div>
+        <div>
+          <div class="custReviewTitleNew">“I’M A BELIEVER!!!”</div>
+          <div class="custReviewTextNew">
+            I have suffered with bone on bone arthritis, hip replacement, back and knee pain for several years. I got so bad I was planning my 
+            life around it. Never plan anything after lunch because my pain would be to bad. Fearing losing my job for so many call outs. 
+            1st day with this patch I worked all day, when to the grocery store and did a walking workout. I am looking forward to a good 
+            night’s sleep without having to turn every few min.
+          </div>
+        </div>
+      </div>
+      <div class="leftStarGridNew">
+        <div class="starWebLeft">
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <div class="reviewName">Susan R Merrill</div>
+        </div>
+        <div>
+          <div class="custReviewTitleNew">“FINALLY SOME RELIEF!”</div>
+          <div class="custReviewTextNew">
+            I have had hip and back pain on my right side for almost 8 years. After 8 years of not being able to sleep on my left side, I 
+            am finally able to do so with the nCap patch. I can ride in the car comfortably, now, as well. I also have tendinitis in my 
+            elbows and some shoulder pain. The patches help with those as well. I have been on many anti-inflammatories over the years and 
+            have tried natural remedies, also. This is by far the most effective pain relief I have found and I don’t have to take any pain 
+            medications now. I just use my patches. They really are remarkable.
+          </div>
+        </div>
+      </div>
+      <div class="leftStarGridBot">
+        <div class="starWebLeft">
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+          <div class="reviewName">Shawna</div>
+        </div>
+        <div>
+          <div class="custReviewTitleNew">“IT WORKS!!”</div>
+          <div class="custReviewTextNew">
+            Super impressed with this product. I was a little sckeptical at first, but I have loved this product and use it everyday for 
+            a variety of pain areas and have seen significant decrease in pain.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="carouselReview rHeight" aria-label="Gallery">
+      <img class="lar" src="{{ 'leftArrowRound.svg' | asset_url }}" alt=""/>
+      <img class="rar" src="{{ 'rightArrowRound.svg' | asset_url }}" alt=""/>
+      <ol class="carousel__viewport">
+        <li id="carousel__slide1" tabindex="0" class="carousel__slide">
+          <div class="leftStarGridNew">
+            <div class="starWebLeft">
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <div class="reviewName">M. Spasky</div>
+            </div>
+            <div>
+              <div class="custReviewTitleNew">“TRULY AMAZING!”</div>
+              <div class="custReviewTextNew">
+                Sometimes, when you say amazing…it could resonate with unbelievable and not real. But it’s real, it solve in few minutes a old 
+                and bad pain with my shoulder. I’ve also tested with a pain with my lower abdomen: it’s working very well. My wife tested with a 
+                shoulder pain: it works again. As I’m an retired Electronic Engineer, I understand the operating mode and validate it in concept 
+                mode and in real life mode. This product is truly AMAZING!
+              </div>
+            </div>
+          </div>
+          <a href="#carousel__slide2"
+             class="carousel__next">Go to next slide</a>
+        </li>
+        <li id="carousel__slide2" tabindex="0" class="carousel__slide">
+          <div class="leftStarGridNew">
+            <div>
+              <div class="custReviewTitleNew">“I’M A BELIEVER!!!”</div>
+              <div class="custReviewTextNew">
+                I have suffered with bone on bone arthritis, hip replacement, back and knee pain for several years. I got so bad I was planning my 
+                life around it. Never plan anything after lunch because my pain would be to bad. Fearing losing my job for so many call outs. 
+                1st day with this patch I worked all day, when to the grocery store and did a walking workout. I am looking forward to a good 
+                night’s sleep without having to turn every few min.
+              </div>
+            </div>
+            <div class="starWebLeft">
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <div class="reviewName">P. Gibbons</div>
+            </div>
+          </div>
+          <a href="#carousel__slide3"
+             class="carousel__next">Go to next slide</a>
+        </li>
+        <li id="carousel__slide3" tabindex="0" class="carousel__slide">
+          <div class="leftStarGridNew">
+            <div class="starWebLeft">
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <div class="reviewName">Susan R Merrill</div>
+            </div>
+            <div>
+              <div class="custReviewTitleNew">“FINALLY SOME RELIEF!”</div>
+              <div class="custReviewTextNew">
+                I have had hip and back pain on my right side for almost 8 years. After 8 years of not being able to sleep on my left side, I 
+                am finally able to do so with the nCap patch. I can ride in the car comfortably, now, as well. I also have tendinitis in my 
+                elbows and some shoulder pain. The patches help with those as well. I have been on many anti-inflammatories over the years and 
+                have tried natural remedies, also. This is by far the most effective pain relief I have found and I don’t have to take any pain 
+                medications now. I just use my patches. They really are remarkable.
+              </div>
+            </div>
+          </div>
+          <a href="#carousel__slide4"
+             class="carousel__next">Go to next slide</a>
+        </li>
+        <li id="carousel__slide4" tabindex="0" class="carousel__slide">
+          <div class="leftStarGridBot">
+            <div>
+              <div class="custReviewTitleNew">“IT WORKS!!”</div>
+              <div class="custReviewTextNew">
+                Super impressed with this product. I was a little sckeptical at first, but I have loved this product and use it everyday for 
+                a variety of pain areas and have seen significant decrease in pain.
+              </div>
+            </div>
+            <div class="starWebRight">
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <img class="star" src="{{ 'star.png' | asset_url }}" alt="star"/>
+              <div class="reviewName">Shawna</div>
+            </div>
+          </div>
+          <a href="#carousel__slide1"
+             class="carousel__next">Go to next slide</a>
+        </li>
+      </ol>
+      <aside class="carousel__navigation">
+        <ol class="carousel__navigation-list">
+          <li class="carousel__navigation-item">
+            <a href="#carousel__slide1"
+               class="carousel__navigation-button">Go to slide 1</a>
+          </li>
+          <li class="carousel__navigation-item">
+            <a href="#carousel__slide2"
+               class="carousel__navigation-button">Go to slide 2</a>
+          </li>
+          <li class="carousel__navigation-item">
+            <a href="#carousel__slide3"
+               class="carousel__navigation-button">Go to slide 3</a>
+          </li>
+          <li class="carousel__navigation-item">
+            <a href="#carousel__slide4"
+               class="carousel__navigation-button">Go to slide 4</a>
+          </li>
+        </ol>
+      </aside>
+      <!--     <div class="carousel__next nextbtn">next</div> -->
+    </section>
+
+    <div class="videoThreeGrid">
+      <iframe class="vtds" src="https://www.youtube.com/embed/cGZUzgjqXeU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe class="vtds" src="https://www.youtube.com/embed/_QOb0iyji4E" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe class="vtds" src="https://www.youtube.com/embed/TXquaTcTb6g" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="vidTitle">29 year old skateboarder with Arthritis in BOTH ANKLES, now is PAIN-FREE!</div>
+      <div class="vidTitle">Suffering from PLANTAR FASCIITUS to ZERO PAIN in MINUTES!</div>
+      <div class="vidTitle">In my 30’s and finally pain free.  Signal relieved my mensural cramps in less than 3 minutes!</div>
+    </div>
+
+    <section class="carouselReview rHeightTwo" aria-label="Gallery">
+      <img class="lar2" src="{{ 'leftArrowRound.svg' | asset_url }}" alt=""/>
+      <img class="rar2" src="{{ 'rightArrowRound.svg' | asset_url }}" alt=""/>
+      <ol class="carousel__viewport">
+        <li id="carousel__slide21" tabindex="0" class="carousel__slide cHeight">
+          <iframe class="vtd" src="https://www.youtube.com/embed/cGZUzgjqXeU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <a href="#carousel__slide2"
+             class="carousel__next">Go to next slide</a>
+        </li>
+        <li id="carousel__slide22" tabindex="0" class="carousel__slide cHeight">
+          <iframe class="vtd" src="https://www.youtube.com/embed/_QOb0iyji4E" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <a href="#carousel__slide3"
+             class="carousel__next">Go to next slide</a>
+        </li>
+        <li id="carousel__slide23" tabindex="0" class="carousel__slide cHeight">
+          <iframe class="vtd" src="https://www.youtube.com/embed/TXquaTcTb6g" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <a href="#carousel__slide4"
+             class="carousel__next">Go to next slide</a>
+        </li>
+      </ol>
+      <aside class="carousel__navigation">
+        <ol class="carousel__navigation-list">
+          <li class="carousel__navigation-item">
+            <a href="#carousel__slide21"
+               class="carousel__navigation-button">Go to slide 1</a>
+          </li>
+          <li class="carousel__navigation-item">
+            <a href="#carousel__slide22"
+               class="carousel__navigation-button">Go to slide 2</a>
+          </li>
+          <li class="carousel__navigation-item">
+            <a href="#carousel__slide23"
+               class="carousel__navigation-button">Go to slide 3</a>
+          </li>
+        </ol>
+      </aside>
+    </section>
+
+    <a class="allVids" href="https://www.youtube.com/channel/UCHSwvvjEzBo3KetoNNJh0nQ/videos">View All Videos</a>
+
+    <div id="newPatchesGroup">
+      <div class="getYoursHeaderNew">The Pain Relief You’ve Been Waiting For</div>
+      <div class="getYoursTextNew">
+        Bundles are individually packaged & now on sale!
+      </div>
+      <div class="backgroundGrid">
+        <div id="scrollMobile" class="newWhiteOne"></div>
+        <div class="orangeOne">Plus 5 Additional Adhesives for Free</div>
+        <div class="greenOne">Plus 10 Additional Adhesives for Free</div>
+        <img class="newRedRibbon" src="{{ 'orangeRibbon.svg' | asset_url }}" alt="ribbon"/>
+        <div class="newBlueUnder"></div>
+        <!--         <div class="newBlueOutline"></div> -->
+        <img class="newGreenRibbon" src="{{ 'newGreenRibbon.svg' | asset_url }}" alt="ribbon"/>
+        <div class="newWhiteThree"></div>
+      </div>
+
+      <div class="newBundleGrid">
+        {% for product in collections.b1special.products limit:1 %}
+        <div class="newBundleItemDiv">
+          <div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+          <div class="bundleTitleMobile">3.5” Signal Relief<br> Single + Free Shipping</div>
+          <label class="containerInput"><input type="checkbox" onclick="groupOne()"><span class="checkmark"></span></label>
+          {% for image in product.images limit: 1 %}
+          <!--         <img class="newPatchImg" src="{{ image.src | product_img_url: 'medium' }}"> -->
+          <img class="newPatchImg" src="{{ 'newBundlePatch.png' | asset_url }}" alt="patch"/>
+          {% endfor %}
+          <!--         <div class="newBundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div> -->
+          <div class="newBundleDesc">Includes:</div>
+          <div class="newBundleDesc">- 1 Reusable Patch</div>
+          <div class="newBundleDesc">- 3 Adhesives</div>
+          <div class="newBundleDesc">-1 Storage Case</div>
+          <div class="markOutDesc">Retail: $149</div>
+          <div class="newBundlePriceDiv">Now Only: {{ product.price | money }}</div>
+          <div class="greenPercent">You Save 20%</div>
+          <div class="newBundleDescTruck">Free USA Shipping <img class="fastTruck" src="{{ 'fastTruck.svg' | asset_url }}" alt="truck"/></div>
+
+          <!--         <form class="newBundleFormOne" method="post" action="/cart/add">
+<input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+<input type="submit" value="ORDER NOW" class="blueOrderBtn" onclick="myFunction()"/>
+</form> -->
+          <button class="blueOrderBtnNew" id="testpone" onclick="groupOne()">ORDER NOW</button>
+        </div>
+        {% endfor %}
+
+        {% for product in collections.b3special.products limit:1 %}
+        <div class="newBundleItemDiv newBundleItemDivBorder">
+          <div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+          <div class="bundleTitleMobile">3.5” Signal Relief<br> 3 Pack + Free Shipping</div>
+          <label class="containerInput"><input type="checkbox" onclick="groupTwo()"><span class="checkmark"></span></label>
+          {% for image in product.images limit: 1 %}
+          <!--         <img class="newPatchImg" src="{{ image.src | product_img_url: 'medium' }}"> -->
+          <img class="newPatchImg" src="{{ 'newBundlePatch3.png' | asset_url }}" alt="patch"/>
+          {% endfor %}
+          <!--         <div class="newBundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div> -->
+          <div class="newBundleDesc">Includes:</div>
+          <div class="newBundleDesc">- 3 Reusable Patches</div>
+          <div class="newBundleDesc">- 14 Adhesives</div>
+          <div class="newBundleDesc">-3 Storage Cases</div>
+          <div class="markOutDesc">Retail: $447</div>
+          <div class="newBundlePriceDiv">Now Only: {{ product.price | money }}</div>
+          <div class="greenPercent">You Save 30%</div>
+          <div class="newBundleDescTruck">Free USA Shipping <img class="fastTruck" src="{{ 'fastTruck.svg' | asset_url }}" alt="truck"/></div>
+
+
+          <!--         <form class="newBundleFormTwo" method="post" action="/cart/add">
+<input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+<input type="submit" value="ORDER NOW" class="orangeOrderBtn" onclick="myFunction()"/>
+</form> -->
+          <button class="blueOrderBtnNew" id="testpone" onclick="groupTwo()">ORDER NOW</button>
+
+        </div>
+        {% endfor %}
+
+        {% for product in collections.b5special.products limit:1 %}
+        <div class="newBundleItemDiv">
+          <div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+          <div class="bundleTitleMobile">3.5” Signal Relief<br> 5 Pack + Free Shipping</div>
+          <label class="containerInput"><input type="checkbox" onclick="groupThree()"><span class="checkmark"></span></label>
+          {% for image in product.images  limit: 1 %}
+          <!--         <img class="newPatchImg" src="{{ image.src | product_img_url: 'medium' }}"> -->
+          <img class="newPatchImg" src="{{ 'newBundlePatch5.png' | asset_url }}" alt="patch"/>
+          {% endfor %}
+          <!--         <div class="newBundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div> -->
+          <div class="newBundleDesc">Includes:</div>
+          <div class="newBundleDesc">- 5 Reusable Patches</div>
+          <div class="newBundleDesc">- 25 Adhesives</div>
+          <div class="newBundleDesc">-5 Storage Cases</div>
+          <div class="markOutDesc">Retail: $745</div>
+          <div class="newBundlePriceDiv">Now Only: {{ product.price | money }}</div>
+          <div class="greenPercent">You Save 40%</div>
+          <div class="newBundleDescTruck">Free USA Shipping <img class="fastTruck" src="{{ 'fastTruck.svg' | asset_url }}" alt="truck"/></div>
+
+          <!--         <form class="newBundleFormOne" method="post" action="/cart/add">
+<input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+<input type="submit" value="ORDER NOW" class="blueOrderBtn" id="testpone" onclick="idkmanfunct()"/>
+</form> -->
+          <button class="blueOrderBtnNew" id="testpone" onclick="groupThree()">ORDER NOW</button>
+
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+
+
+    <div id="patchColorGridOne">
+      <div class="colorTitle">Next Step - Select Color</div>
+      <div class="patchDivBlue">
+        <img class="varPatch" src="{{ 'varBlue.png' | asset_url }}" alt="patch"/>
+        <div class="extraText">Blue</div>
+        <button class="patchColorBtn" id="b1Color" onclick="b1()">Blue</button>
+      </div>
+      <div class="patchDivWhite">
+        <img class="varPatch" src="{{ 'varWhite.png' | asset_url }}" alt="patch"/>
+        <div class="extraText">White</div>
+        <button class="patchColorBtn" id="w1Color" onclick="w1()">White</button>
+      </div>
+    </div>
+
+    <div id="patchColorGridThree">
+      <div class="colorTitle">Next Step - Select Color</div>
+      <div class="patchDivBlue">
+        <img class="varPatch" src="{{ 'varBlue.png' | asset_url }}" alt="patch"/>
+        <div class="extraText">Blue</div>
+        <button class="patchColorBtn" id="b3Color" onclick="b3()">Blue</button>
+      </div>
+      <div class="patchDivWhite">
+        <img class="varPatch" src="{{ 'varWhite.png' | asset_url }}" alt="patch"/>
+        <div class="extraText">White</div>
+        <button class="patchColorBtn" id="w3Color" onclick="w3()">White</button>
+      </div>
+    </div>
+
+    <div id="patchColorGridFive">
+      <div class="colorTitle">Next Step - Select Color</div>
+      <div class="patchDivBlue">
+        <img class="varPatch" src="{{ 'varBlue.png' | asset_url }}" alt="patch"/>
+        <div class="extraText">Blue</div>
+        <button class="patchColorBtn" id="b5Color" onclick="b5()">Blue</button>
+      </div>
+      <div class="patchDivWhite">
+        <img class="varPatch" src="{{ 'varWhite.png' | asset_url }}" alt="patch"/>
+        <div class="extraText">White</div>
+        <button class="patchColorBtn" id="w5Color" onclick="w5()">White</button>
+      </div>
+    </div>
+
+
+
+    <div id="checkoutOneBlue">
+      <div class="checkoutTotal">Total: <span id="totalDispB1"></span> </div>
+      {% for product in collections.b1special.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneB1()">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+        <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+      </form>
+      {% endfor %} 
+    </div>
+
+    <div id="checkoutOneWhite">
+      <div class="checkoutTotal">Total: <span id="totalDispW1"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b1White.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneW1()">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+        <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+      </form>
+      {% endfor %} 
+    </div>
+
+    <div id="checkoutThreeBlue">
+      <div class="checkoutTotal">Total: <span id="totalDispB3"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b3special.products limit:1 %}
+      <form method="post" action="/cart/add" onsubmit="checkOneB3(this)">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+        <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+      </form>
+      {% endfor %} 
+    </div>
+
+    <div id="checkoutThreeWhite">
+      <div class="checkoutTotal">Total: <span id="totalDispW3"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b3White.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneW3()">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+        <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+      </form>
+      {% endfor %} 
+    </div>
+
+    <div id="checkoutFiveBlue">
+      <div class="checkoutTotal">Total: <span id="totalDispB5"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b5special.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneB5()">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+        <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+      </form>
+      {% endfor %} 
+    </div>
+
+    <div id="checkoutFiveWhite">
+      <div class="checkoutTotal">Total: <span id="totalDispW5"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b5White.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneW5()">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+        <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+      </form>
+      {% endfor %} 
+    </div>
+
+    <div id="adBlock">
+      <div class="cartGridAd" id="closeCartAd">
+        <img class="cartGridImg" src="{{ 'patchClose.png' | asset_url }}" alt=""/>
+        <div class="cartOfferTitle">Special Offer: 50% OFF – 10-Pack Of Adhesives</div>
+        <div class="retailMobile">
+          <div class="retailText">Retail $20</div>
+          <div class="onlyText">Only $10</div>
+        </div>
+        <div class="moreAdhesiveBtn">
+          {% for product in collections.adhesives.products limit:1 %}
+          <form class="adGrid" method="post" action="/cart/add" onclick="closeAd(); myFunction()">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+            <input type="submit" value="YES, GET MY 50% SAVINGS NOW!" class="savingsBtn" />
+          </form>
+          {% endfor %}
+          <div class="dontWant cartAdClose" onclick="closeAd(); myFunction()">No Thank You</div>
+        </div>
+        <div class="adTextDiv">
+          <div class="cartAdText">
+            <div class="adLiDiv">
+              Our adhesives are double-sided, reusable and designed to stick to your clothing or directly to your skin. They are odorless, removable, 
+              non-toxic and highly adhesive.
+            </div>
+            <li class="liAd">Includes 10 double-sided adhesives</li>
+            <li class="liAd">Retains stickiness for 1-7 days depending on placement and skin type.</li>
+            <li class="liAd">Includes Free Shipping & 90-Day Money-Back Guarantee.</li>
+          </div>
+          <div class="retailLarge">
+            <div class="retailText">Retail $20</div>
+            <div class="onlyText">Only $10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--   <div id="checkoutTwo">
+<div class="checkoutTotal">Total: {{ cart.total_price | money }}</div>
+<button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+</div> -->
+
+    <div id="checkoutOneBlueTwo">
+      <div class="checkoutTotal">Total: $119.95</div>
+      <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+    </div>
+    <div id="checkoutOneWhiteTwo">
+      <div class="checkoutTotal">Total: $119.95</div>
+      <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+    </div>
+    <div id="checkoutThreeBlueTwo">
+      <div class="checkoutTotal">Total: $279.97</div>
+      <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+    </div>
+    <div id="checkoutThreeWhiteTwo">
+      <div class="checkoutTotal">Total: $279.97</div>
+      <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+    </div>
+    <div id="checkoutFiveBlueTwo">
+      <div class="checkoutTotal">Total: $397.97</div>
+      <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+    </div>
+    <div id="checkoutFiveWhiteTwo">
+      <div class="checkoutTotal">Total: $397.97</div>
+      <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+    </div>
+
+    <div class="newBundleBadgesDiv">
+      <img class="bundleBadges" src="{{ 'newCardBar.svg' | asset_url }}" alt="badges"/>
+    </div>
+    <div class="newFaqBundle">
+      <div class="bundleFaqText">Have a Question?</div>
+      <a class="faqLink" href="/#faq">See Our FAQs</a>
+    </div>
+    <div class="lp4Footer">
+      <div class="logoFooterDiv">
+        <img class="logoFooter" src="{{ 'signal-relief-white.png' | asset_url }}" alt=""/>
+        <!--       <div>
+<img class="socialIcons" src="{{ 'socialIcons.svg' | asset_url }}" alt=""/>
+</div> -->
+        <div class="newsGridTop">
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <a class="bundleTerms" href="/pages/returns">Returns</a>
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <a class="bundleTerms" href="/pages/support">Support</a>
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <a class="bundleTerms" href="/pages/terms">Terms</a>
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <a class="bundleTerms" href="/pages/privacy">Privacy</a>
+        </div>
+
+      </div>
+      <div class="footerGridDiv">
+        <div class="footerTitle">LATEST NEWS</div>
+        <div class="newsGrid">
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <div>Helps Ease Chronic Pain</div>
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <div>Helps Improve Painful & Sore Muscles</div>
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <div>Helps Improve Sleep</div>
+          <img class="whiteArrow" src="{{ 'whiteArrow.svg' | asset_url }}" alt=""/>
+          <div>All-Natural Pain Relief</div>
+        </div>
+      </div>
+      <div class="footerGridDiv">
+        <div class="footerTitle">VIDEO OF THE DAY</div>
+        <iframe class="footerVideo" src="https://www.youtube.com/embed/uWEfNyIVvVU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="copyrightBundle">
+      <div>
+        <img class="logoRoundWhite" src="{{ 'logoRoundWhite.svg' | asset_url }}" alt="ribbon"/>
+        Copyright © 2021, Signal Relief. All Rights Reserved.
+      </div>
+      <!--     <div class="copyDiv">Content | Legal | Link 1 | Link 2</div> -->
+    </div>
+    <div style="background-color: #333">
+      <div class="bottomLegal">
+        Representations regarding the efficacy and safety of Signal Relief have not been evaluated by the Food and Drug Administration. 
+        The FDA only evaluates foods and drugs, not supplements like these products. These products are not intended to diagnose, prevent, treat, or 
+        cure any disease. This information does not constitute medical advice and it should not be relied upon as such. Consult with your doctor before 
+        modifying your regular medical regime.
+      </div>
+    </div>
+  </div>
+</div>

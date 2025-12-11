@@ -1,0 +1,559 @@
+{% layout 'landers' %}
+<!-- Page is a copy of Bundle 4 and is used to show the tracking pixel that we are given -->
+<head>
+	<link href="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" rel="stylesheet" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.js"></script>
+	<script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js" defer></script>
+	<script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0097/9137.js" async="async"></script>
+	<script type="application/javascript">(function(w,d,t,r,u){w[u]=w[u]||[];w[u].push({'projectId':'10000','properties':{'pixelId':'10118114'}});var s=d.createElement(t);s.src=r;s.async=true;s.onload=s.onreadystatechange=function(){var y,rs=this.readyState,c=w[u];if(rs&&rs!="complete"&&rs!="loaded"){return}try{y=YAHOO.ywa.I13N.fireBeacon;w[u]=[];w[u].push=function(p){y([p])};y(c)}catch(e){}};var scr=d.getElementsByTagName(t)[0],par=scr.parentNode;par.insertBefore(s,scr)})(window,document,"script","https://s.yimg.com/wi/ytc.js","dotq");</script>
+	<title>Signal Relief - Coach Billick Network</title>
+	<link
+		rel="stylesheet"
+		href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+		/>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  
+	{{ 'nov-2020.scss.css' | asset_url | stylesheet_tag }}
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
+	{% comment %} {{ 'signalscripts.js' | asset_url | script_tag }} {% endcomment %}
+	<style>
+		h1, h2, h3, h4, h5, h6, .bundleTitleFour, .getYoursHeaderNew, .newBundlePriceDiv, .bundleFaqText {
+		line-height: 1.4em;
+		display: block;
+		}
+		:root {
+		--branding-color: #084565;
+		}
+		html {
+		font-size: 100%;
+		}
+		.lp-page-branding {
+		display: flex;
+		justify-content: center;
+		background: #333;
+		}
+		.dark-header, .show-discount, .greenBuyBtn {
+		background: var(--branding-color) !important;
+		border-bottom-color: var(--branding-color);
+		border-top-color: var(--branding-color);
+		}
+		.copyrightBundle {
+		background: rgba(0,0,0,.9) !important;
+		}
+		.dark-header ul img {
+		filter: invert(1) brightness(100) ;
+		}
+		.price {
+		font-family: "Libre Baskerville", serif;
+		}
+		.price-callout {
+		display: flex;
+		line-height: 2em;
+		overflow:visible;
+		align-items: flex-start;
+		}
+		.price {
+		font-size: 2.5rem;
+		color: var(--branding-color) ;
+		overflow:visible;
+		}
+		.newFaqBundle {
+		background-color: #0f759f !important;
+		border-bottom: 2px solid white;
+		}
+		.btn:not([disabled]) {
+		border: 2px solid #00659c;
+		border-radius: 100px;
+		color: #fff;
+		background: #00659c;
+		font-family: urw-form;
+		}
+	</style>
+</head>
+<link rel="stylesheet" type="text/css" href="{{ 'bundle4.scss' | asset_url }}">
+<!--   <script type="application/javascript">(function(w,d,t,r,u){w[u]=w[u]||[];w[u].push({'projectId':'10000','properties':{'pixelId':'10118114'}});var s=d.createElement(t);s.src=r;s.async=true;s.onload=s.onreadystatechange=function(){var y,rs=this.readyState,c=w[u];if(rs&&rs!="complete"&&rs!="loaded"){return}try{y=YAHOO.ywa.I13N.fireBeacon;w[u]=[];w[u].push=function(p){y([p])};y(c)}catch(e){}};var scr=d.getElementsByTagName(t)[0],par=scr.parentNode;par.insertBefore(s,scr)})(window,document,"script","https://s.yimg.com/wi/ytc.js","dotq");</script> -->
+<div id="snackbar">
+	<img class="snackImg" src="{{ 'aqua-1-3.png' | asset_url }}" alt="patch"/>
+	<div class="snackText">Someone from <span id="cityId"></span>, just purchased Signal Relief.</div>
+</div>
+<div class="darkBorder">
+	<div class="newGrid">
+		<div id="discount-message"></div>
+		<script type="text/javascript">
+			var codeCookieValue;
+			var getCookie = function(name) {
+			  var value = "; " + document.cookie;
+			  var parts = value.split('; '+name+'=');
+			  if (parts.length == 2) return parts.pop().split(";").shift();
+			};
+			codeCookieValue = getCookie('discount_code');
+			if(!codeCookieValue){
+			  console.log("No Discount Code");
+			}
+			if(codeCookieValue){
+			  console.log("Discount Code - " + codeCookieValue);
+			  document.getElementById("discount-message").innerHTML="<div class='show-discount'>Your <span>10%</span> <em> discount will be automatically applied at checkout</em></div>";
+			}
+		</script>
+		{% comment %} <div class="lp-page-branding">
+			<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/jim-baker-show-logo.png?v=1679420997" style="max-width: 350px; margin: 0 auto;">
+		</div> {% endcomment %}
+		<div class="dark-header">
+			<ul>
+				<li class="hide-mobile">(833) 572-0403 | info@signalrelief.com</li>
+				<li><img class="blueLogoSmall" style="padding-top: 0; max-width: 150px;" src="{{ 'logoBlue.svg' | asset_url }}" alt="logo"/></li>
+				<li class="hide-mobile">45-day <strong>Money Back Guarantee</strong></li>
+			</ul>
+		</div>
+
+    {% comment %}  
+		<div class="hero-container" >
+		 	<div class="hero-content" style="flex-basis: 100%;">
+				<p class="h2">"As an avid golfer, swimmer and cyclist it's imperative I'm able to work through any pain and Signal Relief helps me to do so."<br /> - Coach Brian Billick</p> 
+	
+				<a class="btn btn--full add-to-cart" onclick="scrollPatches()" style="margin-bottom: 2em;">Shop Signal Relief</a>
+			</div>
+          
+			<a class="portrait-billick" onclick="scrollPatches()" >
+              <!-- <img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/billick_1.jpg?v=1702338486"> -->
+              <picture>
+                <source media="(max-width: 799px)" srcset="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/DSC_9796s.jpg?v=1702588456" />
+                <source media="(min-width: 800px)" srcset="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/DSC_9796s.jpg?v=1702588456" />
+                <img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/DSC_9796s.jpg?v=1702588456" alt="coach billick about pain" />
+              </picture>
+              </a>
+		</div>
+      {% endcomment %}
+
+      
+		
+		<div class="videoGrid" style="padding-top: 1em;">
+			<div>
+              <div class="swiper mainswiper" style="margin-bottom: 10px;">
+				<div class="swiper-wrapper" style="max-height: 400px;">
+					<div class="swiper-slide">
+						<!--               <video id="gifVide" class="bundleVideo">
+							<source src="https://youtu.be/0brNJDZrjcg" type="video/mp4">
+							Your browser does not support the video tag.
+							</video> -->  
+						<video id="gifClick" onclick="gifClick()" muted loop autoplay style="width: 100%; cursor: pointer;">
+							<source src="https://cdn.shopify.com/videos/c/o/v/698d9769ddc44f63b1d061e7139ec96a.mp4">
+						</video>
+						<iframe id="gifVideo" class="bundleVideo ytvideo" src="https://www.youtube.com/embed/G29bvQLBQnM?si=Ksc653x5l-vwrsPG"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                      <a class="btn secondary " id="dealio-hero-btn" style="pointer-events: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10;">
+                        Watch Now
+                      </a>
+					</div>
+     
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefMarch23AC-87.jpg?v=1702333611" alt=""/>
+					</div>
+                <div class="swiper-slide" style="height: 100%;">
+						<img style="object-fit: cover; object-position: center; height: 100%; width: 100%;" src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefMarch23AC-99_1.jpg?v=1702415813" alt=""/>
+					</div>
+                
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefAthleticAug23AC-189.jpg?v=1702333611" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/Thumbnail_gallery_in_place_of_washing_in_sink.jpg?v=1700083389" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefAthleticAug23AC-30.jpg?v=1702333611" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/Thumbnail_Gallery_in_place_of_girl_stretching.jpg?v=1700083390" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/Thumbnail_gallery_in_place_of_placing_on_knee.jpg?v=1700083390" alt=""/>
+					</div>
+				</div>
+                <div class="swiper-pagination"></div>
+
+                <!-- If we need navigation buttons -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+              
+                <!-- If we need scrollbar -->
+                
+			</div>
+            <div class="swiper thumb-swiper">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide">
+						<video muted style="width: 100%; cursor: pointer;">
+							<source src="https://cdn.shopify.com/videos/c/o/v/698d9769ddc44f63b1d061e7139ec96a.mp4">
+						</video>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefMarch23AC-87.jpg?v=1702333611" alt=""/>
+					</div>
+                   <div class="swiper-slide">
+						<img style="object-fit: cover; aspect-ratio: 4/3;" src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefMarch23AC-99_1.jpg?v=1702415813" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefAthleticAug23AC-189.jpg?v=1702333611" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/Thumbnail_gallery_in_place_of_washing_in_sink.jpg?v=1700083389" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/SignalReliefAthleticAug23AC-30.jpg?v=1702333611" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/Thumbnail_Gallery_in_place_of_girl_stretching.jpg?v=1700083390" alt=""/>
+					</div>
+					<div class="swiper-slide">
+						<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/Thumbnail_gallery_in_place_of_placing_on_knee.jpg?v=1700083390" alt=""/>
+					</div>
+				</div>
+                
+			</div>
+            </div>
+            <style> 
+              .swiper {
+                width: 600px;
+                
+              }
+              @media screen and (max-width: 600px) {
+                .swiper {
+                  width: 350px;
+                  max-height: 600px;
+                }
+              }
+            </style>
+			<script type="text/javascript">
+				document.addEventListener("DOMContentLoaded", function() {
+                  var swiperthumbs = new Swiper(".thumb-swiper", {
+                        spaceBetween: 10,
+                        slidesPerView: 4,
+                        freeMode: true,
+                          watchSlidesProgress: true,
+                        autoHeight: true,
+                    });
+                  const swiper = new Swiper('.mainswiper', {
+  				    // Optional parameters
+  				    direction: 'horizontal',
+  				    loop: true,
+                      autoHeight: true,
+  				    
+  				    // If we need pagination
+  				    pagination: {
+  				    el: '.swiper-pagination',
+  				    },
+  				    
+  				    // Navigation arrows
+  				    navigation: {
+  				    nextEl: '.swiper-button-next',
+  				    prevEl: '.swiper-button-prev',
+  				    },
+                    thumbs: {
+                      swiper: swiperthumbs,
+                    },
+                  });
+                  
+                })
+			</script>
+			{% comment %} 
+			<div class="greenBuyBtnMobile m2 orange-button" onclick="scrollMobile()"><strong>Buy Signal Now!</strong></div>
+			{% endcomment %}
+			<div class="bulletTextSecSmall">
+				<!--           <div class="blueSubTitleNew">Pain ruins your life, so get rid of it.</div> -->
+				<div class="webSubTitleNew">
+					<p><strong>Try the Signal Patch risk-free with our 120-day money back guarantee!</strong></p>
+					<p>Gone are the days of wasting money on single-use remedies, prescription drugs, or over-the-counter medications. Signal Relief offers lasting relief with a one-time purchase so you can get moving again.</p>
+					<p>Living with discomfort impacts more than what we can do – it also has the power to affect how we interact with the world around us. Along with decreased physical ability, individuals dealing with ongoing discomfort can often suffer from lack of sleep, increased stress, and lower overall quality of life.</p>
+				</div>
+				<div class="blueSubTitleNew">
+					GET YOURS TODAY RISK FREE! – 45 Day Money Back Guarantee
+				</div>
+			</div>
+			{% comment %} 
+			<div class="hammondDiv">
+				<img class="hammondPic" src="{{ 'mikeOutdoors_1.png' | asset_url }}" alt=""/>
+				<div class="hammondText">
+					<div class="founderText">Mike Hammond, Founder</div>
+					“If Signal does not effectively relieve your pain, send it back and we will refund every penny that you spent on it, no questions asked.”
+				</div>
+				<img class="dayAsset" src="{{ '30dayAsset.svg' | asset_url }}" alt="30" style="width: 50%; max-width: 200px; padding: 10px;"/>
+			</div>
+		</div>
+		{% endcomment %}
+	
+	<div class="bulletTextSec">
+		<div class="textOnLarge">
+			<!--           <div class="blueSubTitleNew">Pain ruins your life, so get rid of it.</div> -->
+			<div class="h2">
+				Experience the game-changing power of Signal Relief
+			</div>
+			<div class="webSubTitleNew">
+				Our bodies rely on electrical and chemical signals running through the nervous system for everything. When you get injured or experience pain of any kind, extra energy is created within the body at the source, similar to how a radio creates static.
+
+			</div>
+			<div class="webSubTitleNew">
+                When placed over the source of your discomfort, microscopic particles between the layers of the Signal Relief Patch act as an antenna, helping to quiet the noise and reduce the impact of pain fast and 100% drug-free.
+			</div>
+		</div>
+		<style>
+			.check-icon {
+			width: 24px;
+			}
+		</style>
+		<!-- <h5>1 - 4.5" Signal Relief Patch<br />1 - FREE 3.5" Mini Signal Relief Patch</h5>
+			<h5><del>Retail $290</del></h5>  -->
+		<div class="price-callout">
+			<h3>Use code: RELIEF25 for 
+				<span class="price">25% OFF</span>
+			</h3>
+		</div>
+		{% comment %} 
+		<div class="greenBuyBtnMobile orange-button"  onclick="scrollMobile()" style="margin-bottom: 2em;"><strong>Get Signal Now!</strong></div>
+		{% endcomment %}
+		<a class="btn btn--full add-to-cart" onclick="scrollPatches()" style="margin-bottom: 2em;">Get Signal Now</a>
+		{% comment %} 
+		<div class="greenBuyBtn " onclick="scrollPatches()" style="margin-bottom: 2em;"><strong>Get Signal Now!</strong></div>
+		{% endcomment %}
+	</div>
+          
+</div>
+
+<div class="divider-quote">
+			"Rated #1 overall back pain patch on the market." - theislandnow.com
+		</div>
+		{% render "our-guarantees-2023" %}
+      
+{% comment %} 
+<div class="safeGrid">
+	<img class="usaSafe" src="{{ 'newGGrid.svg' | asset_url }}" alt="Green Check"/>
+	<img class="usaMobile" src="{{ 'newGGrid.svg' | asset_url }}" alt="Green Check"/>
+</div>
+{% endcomment %}
+<div class="two-column-grid" style="background:#ccd8e3;">
+	<div class="column-content" style="padding-left: 0; padding-right: 0; padding-bottom: 0;">
+		<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/4.5-blue-solo_6d57cdbb-8427-44c1-817e-e9f1a5b37f8a_1.webp">
+	</div>
+	<div class="column-content">
+		<h2>Signal Relief Patch</h2>
+		<ul style=" padding-left: 0; padding-bottom: 2em;">
+			<li>Reusable relief</li>
+			<li>Reduces the impact of pain in seconds</li>
+			<li>Works on muscle, nerve, & joint pain</li>
+			<li>Easy to apply anywhere on the body</li>
+			<li>1-Year product warranty</li>
+			<li>45-Day money-back guarantee</li>
+			<li>Clinically tested for efficacy</li>
+		</ul>
+		<h5>4.5" Signal Relief Patch</h5>
+		<!-- <h5><del>Retail $165</del></h5> -->
+		<!-- <h3>Now Only $89.00</h3> -->
+		<p>Use code: RELIEF25 for 25% OFF</p>
+		<a class="btn btn--full add-to-cart" onclick="scrollPatches()" style="margin-bottom: 2em;">Get Signal Now</a>
+	</div>
+</div>
+<div class="two-column-grid">
+	<div class="column-content" style="text-align: center; align-items: center;">
+		<h3>The single patch that provides 1 entire year of relief!</h3>
+		<p>Other patches push chemicals INTO your body. Signal Relief simply routes your pain signals FROM your body for 100% drug-free relief. Reduce the impact of pain for at least one full year with a one-time purchase of the Signal Relief Patch!
+</p>
+		<p>Simply place the patch over your most painful problem areas to experience relief fast.</p>
+	</div>
+</div>
+<div class="two-column-grid">
+	<div class="column-content">
+		<h2>Simplify your pain relief routine</h2>
+		<h4>How to use Signal Relief</h4>
+		<ol class="how-to-use-list">
+			<li>
+				<p class="reverse-heading">1) Find the pain source</p>
+				<p>Hold the patch in place on or slightly above the most intense point of pain.</p>
+			</li>
+			<li>
+				<p class="reverse-heading">2) Secure the patch</p>
+				<p>Use the included latex-free adhesive to stick your Signal Relief patch in place or tuck the patch inside a close-fitting article of clothing. For those with sensitive skin, the effects of Signal Relief can also be felt through thin garments!</p>
+			</li>
+			<li>
+				<p class="reverse-heading">3) Feel Better Fast</p>
+				<p>Reclaim what pain has taken from you and get back to an active lifestyle without any side effects or downtime. </p>
+			</li>
+		</ol>
+		<a class="btn btn--full add-to-cart" onclick="scrollPatches()" style="margin-bottom: 2em;">Shop Signal Relief</a>
+	</div>
+	<div class="column-content">
+		<img src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/How_to_use_signal_section.jpg?v=1700083390">
+	</div>
+</div>
+
+<!-- <div class="divider-quote">
+			
+		</div> -->
+  
+<div class="" style="background-color: #00659c; color: white;padding-bottom: 2em;">
+  <div class="page-width" style="text-align: center;">
+    <h3>"A year of less pain? Talk about a game changer.” –Daily Beast</h3>
+    {% comment %} <p>Our patented nano-capacitors work like a sponge, absorbing electrical signals from within your body to reduce discomfort. Find the spot, place the patch, and get moving again.</p> {% endcomment %}
+
+    {% comment %} <div style="aspect-ratio: 16 / 9; max-width: 900px; margin: 0 auto;"> {% endcomment %}
+      <p>"As an avid golfer, swimmer and cyclist it’s imperative I’m able to work through any pain and Signal Relief helps me do so. Having spent the majority of my life coaching in the NFL I’ve witnessed the work of countless Doctors, Orthopedic Surgeons, Physical Therapists, and Chiropractors and they all stress ‘motion is lotion,’ and how important working the muscles and joints in spite of the pain is the best therapy to get back on the field or back to your desired activity. I was thrilled when the opportunity came up to work with Signal Relief because I’ve experienced first-hand its ability to decrease the impact of pain and I believe it can help millions more get back to their active lifestyle and will soon be a fixture in athletic training facilities at all levels." –Coach Brian Billick</p>
+{% comment %}}      <iframe
+        width="100%"
+        height="100%"
+        src="https://www.youtube.com/embed/P98OfDJ1UoA?si=JZ1_UzloJ-1Ljtth"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe> {% endcomment %}
+      {%- comment -%} <iframe src="https://player.vimeo.com/video/501060098" style="position:absolute;top:0;left:50%;width:100%;height:100%;transform:translateX(-50%);" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script> {%- endcomment -%}
+      {% comment %}</div>{% endcomment %}
+  </div>
+</div>
+
+          
+
+{% comment %} {% render "how-it-works-snip" %} {% endcomment %}
+{% comment %} {% section "testimonials" %} {% endcomment %}
+		
+{% render "landing-reviews" %}
+
+{% render 'landing-faq' %}
+{% comment %} {% render 'get-moving-again' %} {% endcomment %}
+{% assign thecollection = collections.billick.products %}
+{% comment %} {% render 'choose-package-landing-ptl-network', thecollection: thecollection %} {% endcomment %}
+{% render 'choose-package-landing-no-color-pick', thecollection: thecollection %}
+{% render 'get-moving-again' %}
+{% comment %} {% render 'landing-adhesives-callout-ptl' %} {% endcomment %}
+{% render 'bundle49-footer' %}
+</div>
+<style>
+	:root {
+	--dblue: #084565; 
+	}
+	img {
+	max-width: 100%;
+	height: auto;
+	}
+	.hero-container {
+	display: flex;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 500px)); 
+	position: relative;
+	overflow: hidden;
+      flex-direction: row-reverse;  
+    text-wrap: balance;
+	}
+	.hero-container img {
+	/* position: absolute; */
+	left: 0;
+	top: 0;
+	height: 100%;
+	object-fit: cover;
+	
+	z-index: 1;
+      width: 100%;
+	}
+	.hero-container .hero-content {
+      background-color: #000118;
+	position: relative;
+	z-index: 10;
+	justify-content: center;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	{% comment %} height: 35vw; {% endcomment %}
+	{% comment %} max-height: 600px; {% endcomment %}
+	{% comment %} min-height: 40vw; {% endcomment %}
+	{% comment %} height: clamp(300px, 40vw, 1200px); {% endcomment %}
+	padding-top: 130px;
+	padding-bottom: 80px;
+      padding-left: 20px;
+      padding-right: 20px;
+      color: white;
+      text-align: left;
+    justify-content: flex-end;
+    order: 2;
+    display: flex;
+    
+	}
+  .portrait-billick {
+    flex-basis: 30%;
+  }
+
+	.h1, .h2, .h3, .h4, .h5, .h6 {
+	line-height: 1.2;
+	margin-bottom: 15px;
+	font-weight: normal;
+	}
+	.divider-quote {
+	background: var(--dblue);
+	color: white;
+	text-align: center;
+	padding: 20px;  
+	}
+	.two-column-grid {
+	display: flex;
+	gap: 20px;
+	justify-content: center;
+	}
+	.two-column-grid .column-content {
+	padding: 20px;
+	flex-basis: 50%;
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	align-items: flex-start;
+	}
+	.how-to-use-list {
+	padding-left: 0;
+	}
+	.how-to-use-list li::marker, .reverse-heading {
+	display:inline-block;
+	background: var(--dblue);
+	padding: 5px;
+	margin-left: 0;
+	color: white;
+	}
+  .videoGrid {
+    max-height: 600px;
+  }
+
+  @media screen and (max-width: 1100px) {
+    .videoGrid {
+      max-height: 1000px;
+    }
+  }
+	@media screen and (max-width: 700px) {
+	.two-column-grid {
+	flex-wrap: wrap;
+	}
+	.two-column-grid .column-content {
+	flex-basis: 100%;
+	}
+    .videoGrid {
+      max-height: 1000px;
+    }
+      .hero-container {
+        flex-direction: column;
+        
+      }
+	.hero-container .hero-content {
+    	padding: 20px;
+    	} 
+	}
+</style>
+<script>
+	// Clear cart cookie
+	
+	function clearCartCookie() {
+	  document.cookie = 'cart=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;'
+	}
+	
+	document.addEventListener('keydown', function(event) {
+	  if (event.key === 'c') {
+	    // 'asdf' key combination detected
+	    console.log('cart cleared');
+	    // Add your code here to perform the desired action when the key combination is pressed
+	    clearCartCookie();
+	  }
+	});
+</script>

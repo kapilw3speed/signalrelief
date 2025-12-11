@@ -1,0 +1,356 @@
+{% comment %} <div class="popupNew" id="closeX">
+   <div class="popupText">
+      <div class="leftPop">
+         <!--       <div class="specialText">Special Offer:</div> -->
+         <!--       <div class="fiftyGrid">
+            <div class="fifty">50</div>
+            <div class="percentOff">%<br>OFF!</div>
+            </div> -->
+         <img class="spOf" src="{{ 'specialOffPic.svg' | asset_url }}" alt=""/>
+         <img class="popImg" src="{{ 'popImg.png' | asset_url }}" alt="patch"/>
+      </div>
+      <div class="rightPop">
+         <div class="popBorder">
+            <div class="actNow">Act Now and Get…</div>
+            <div class="addOne">One More for 50% OFF!</div>
+            <!--         <div class="valueTextCart">$119.95 Value</div> -->
+            <del>$139 Retail</del>
+            <div class="specialPrice">Special Add-on Price</div>
+            <div class="sp">$69.50</div>
+         </div>
+         <div class="addNewPatch">
+            {% for product in collections.b1.products limit:1 %}
+            <form method="post" action="/cart/add" onclick="cartHop()">
+               <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+               <input type="submit" value="YES, I WANT THIS!" class="savingsBtnGreen"/>
+            </form>
+            {% endfor %}   
+         </div>
+         <div class="dontWantPop" onclick="location.href='/cart';">No, I Don't Want This Offer.</div>
+      </div>
+      <button class="closeBtn" onclick="location.href='/cart';">X</button>
+   </div>
+</div> {% endcomment %}
+
+
+
+<div id="newPatchesGroup">
+   <div class="getYoursHeaderNew">The Relief You’ve Been Waiting For</div>
+   <div class="getYoursTextNew">
+      Bundles are individually packaged & now on sale!
+      <p>A portion of proceeds will be donated to <a href="http://specialopssurvivors.org">specialopssurvivors.org</a></p>
+   </div>
+   {% comment %}<div class="backgroundGrid">
+      <div id="scrollMobile" class="newWhiteOne"></div>
+       <div class="orangeOne">Plus 5 Additional Adhesives for Free</div>
+      <div class="greenOne">Plus 10 Additional Adhesives for Free</div>
+     
+      <div class="newBlueUnder"></div>
+      <!--         <div class="newBlueOutline"></div> -->
+      
+      <div class="newWhiteThree"></div>
+   </div> {% endcomment %}
+   <div class="newBundleGrid">
+      {% for product in collections.flukemaster.products limit:1 %}
+      <div class="newBundleItemDiv">
+         <div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+         <div class="bundleTitleMobile">4.5” Signal Relief<br> Single + Free Shipping</div>
+         <label class="containerInput"><input type="checkbox" onclick="groupOne()"><span class="checkmark"></span></label>
+         {% for image in product.images limit:1 %}
+         <!--         <img class="newPatchImg" src="{{ image.src | product_img_url: 'medium' }}"> -->
+         <img class="newPatchImg" src="{{ 'newBundlePatch.png' | asset_url }}" alt="patch"/>
+         {% endfor %}
+         <!--         <div class="newBundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div> -->
+         <div class="newBundleDesc">Includes:</div>
+         <div class="newBundleDesc">- 1 Reusable Patch</div>
+         <div class="newBundleDesc">- 3 Adhesives</div>
+         <div class="newBundleDesc">- 1 Storage Case</div>
+         {% comment %} <div class="markOutDesc">Retail: $169</div> {% endcomment %}
+         <div class="newBundlePriceDiv">Now Only: {{ product.price | money }}</div>
+         {% comment %} <div class="greenPercent">You Save 18%</div> {% endcomment %}
+         <div class="newBundleDescTruck">Free USA Shipping <img class="fastTruck" src="{{ 'fastTruck.svg' | asset_url }}" alt="truck"/></div>
+         <!--         <form class="newBundleFormOne" method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+            <input type="submit" value="ORDER NOW" class="blueOrderBtn" onclick="myFunction()"/>
+            </form> -->
+         <button class="blueOrderBtnNew" id="testpone" onclick="groupOne()">ORDER NOW</button>
+      </div>
+      {% endfor %}
+      {% for product in collections.bundle45_3pack.products limit:1 %}
+      <div class="newBundleItemDiv newBundleItemDivBorder">
+         <div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+         <div class="bundleTitleMobile">4.5” 3 Pack<br> Buy 2 Get 1 Free</div>
+         <label class="containerInput"><input type="checkbox" onclick="groupTwo()"><span class="checkmark"></span></label>
+         {% for image in product.images limit:1 %}
+         <!--         <img class="newPatchImg" src="{{ image.src | product_img_url: 'medium' }}"> -->
+         <img class="newPatchImg" src="{{ 'newBundlePatch3.png' | asset_url }}" alt="patch"/>
+         {% endfor %}
+         <!--         <div class="newBundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div> -->
+         <div class="newBundleDesc">Includes:</div>
+         <div class="newBundleDesc">- 3 Reusable Patches</div>
+         <div class="newBundleDesc">- 9 Adhesives</div>
+         <div class="newBundleDesc">- 3 Storage Cases</div>
+         {% comment %} <div class="markOutDesc">Retail: $507</div> {% endcomment %}
+         <div class="newBundlePriceDiv">Now Only: {{ product.price | money }}</div>
+         {% comment %} <div class="greenPercent">You Save 33%</div> {% endcomment %}
+         <div class="newBundleDescTruck">Free USA Shipping <img class="fastTruck" src="{{ 'fastTruck.svg' | asset_url }}" alt="truck"/></div>
+         <!--         <form class="newBundleFormTwo" method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+            <input type="submit" value="ORDER NOW" class="orangeOrderBtn" onclick="myFunction()"/>
+            </form> -->
+         <button class="blueOrderBtnNew" id="testpone" onclick="groupTwo()">ORDER NOW</button>
+          <img class="ribbon" src="{{ 'orangeRibbon.svg' | asset_url }}" alt="ribbon"/>
+      </div>
+      {% endfor %}
+      {% for product in collections.bundle45_5pack.products limit:1 %}
+      <div class="newBundleItemDiv">
+         <div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+         <div class="bundleTitleMobile">4.5” 5 Pack<br> Buy 3 Get 2 Free</div>
+         <label class="containerInput"><input type="checkbox" onclick="groupThree()"><span class="checkmark"></span></label>
+         {% for image in product.images limit:1 %}
+         <!--         <img class="newPatchImg" src="{{ image.src | product_img_url: 'medium' }}"> -->
+         <img class="newPatchImg" src="{{ 'newBundlePatch5.png' | asset_url }}" alt="patch"/>
+         {% endfor %}
+         <!--         <div class="newBundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div> -->
+         <div class="newBundleDesc">Includes:</div>
+         <div class="newBundleDesc">- 5 Reusable Patches</div>
+         <div class="newBundleDesc">- 15 Adhesives</div>
+         <div class="newBundleDesc">- 5 Storage Cases</div>
+         {% comment %} <div class="markOutDesc">Retail: $845</div> {% endcomment %}
+         <div class="newBundlePriceDiv">Now Only: {{ product.price | money }}</div>
+         {% comment %} <div class="greenPercent">You Save 40%</div> {% endcomment %}
+         <div class="newBundleDescTruck">Free USA Shipping <img class="fastTruck" src="{{ 'fastTruck.svg' | asset_url }}" alt="truck"/></div>
+         <!--         <form class="newBundleFormOne" method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+            <input type="submit" value="ORDER NOW" class="blueOrderBtn" id="testpone" onclick="idkmanfunct()"/>
+            </form> -->
+         <button class="blueOrderBtnNew" id="testpone" onclick="groupThree()">ORDER NOW</button>
+         <img class="ribbon" src="{{ 'newGreenRibbon.svg' | asset_url }}" alt="ribbon"/>
+      </div>
+      {% endfor %}
+   </div>
+</div>
+<div id="colorpickercontainer">
+   <div id="patchColorGridOne">
+      {% assign c = collections.flukemaster.products %}
+      {% include 'loop-collection-variations' with c %}    
+   </div>
+   <div id="patchColorGridThree">
+      {% assign c = collections.bundle45_3pack.products %}
+      {% include 'loop-collection-variations' with c %}    
+   </div>
+   <div id="patchColorGridFive">
+      {% assign c = collections.bundle45_5pack.products %}
+      {% include 'loop-collection-variations' with c %}    
+   </div>
+</div>
+<div id="firstCheckoutForms">
+   <div id="checkoutOneBlue">
+      <div class="checkoutTotal">Total: <span id="totalDispB1"></span> </div>
+      {% for product in collections.flukemaster.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneB1()">
+         <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+         <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn" onclick="cartHop()"/>
+      </form>
+      {% endfor %} 
+   </div>
+   <div id="checkoutOneWhite">
+      <div class="checkoutTotal">Total: <span id="totalDispW1"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b1White.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneW1()">
+         <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+         <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn" onclick="cartHop()"/>
+      </form>
+      {% endfor %} 
+   </div>
+   <div id="checkoutThreeBlue">
+      <div class="checkoutTotal">Total: <span id="totalDispB3"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.bundle45_3pack.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneB3()">
+         <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+         <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn" onclick="cartHop()"/>
+      </form>
+      {% endfor %} 
+   </div>
+   <div id="checkoutThreeWhite">
+      <div class="checkoutTotal">Total: <span id="totalDispW3"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b3White.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneW3()">
+         <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+         <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn" onclick="cartHop()"/>
+      </form>
+      {% endfor %} 
+   </div>
+   <div id="checkoutFiveBlue">
+      <div class="checkoutTotal">Total: <span id="totalDispB5"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.bundle45_5pack.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneB5()">
+         <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+         <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn" onclick="cartHop()"/>
+      </form>
+      {% endfor %} 
+   </div>
+   <div id="checkoutFiveWhite">
+      <div class="checkoutTotal">Total: <span id="totalDispW5"></span></div>
+      <!--     <button class="orangeCheckoutBtn" onclick="checkOne()">CHECKOUT</button> -->
+      {% for product in collections.b5White.products limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneW5()">
+         <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+         <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn" onclick="cartHop()"/>
+      </form>
+      {% endfor %} 
+   </div>
+</div>
+{% comment %} <div id="adBlock">
+   <div class="cartGridAd" id="closeCartAd">
+      <img class="cartGridImg" src="{{ 'patchClose.png' | asset_url }}" alt=""/>
+      <div class="cartOfferTitle">Special Offer: 40% OFF – 5-Pack Of Adhesives</div>
+      <div class="retailMobile">
+         <div class="retailText">Retail $20</div>
+         <div class="onlyText">Only $12</div>
+      </div>
+      <div class="moreAdhesiveBtn">
+         {% for product in collections.adhesives.products limit:1 %}
+         <form class="adGrid" method="post" action="/cart/add" onclick="closeAd(); myFunction()">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+            <input type="submit" value="YES, GET MY 40% SAVINGS NOW!" class="savingsBtn" />
+         </form>
+         {% endfor %}
+         <div class="dontWant cartAdClose" onclick="closeAd(); myFunction()">No Thank You</div>
+      </div>
+      <div class="adTextDiv">
+         <div class="cartAdText">
+            <div class="adLiDiv">
+               Our adhesives are double-sided, reusable and designed to stick to your clothing or directly to your skin. They are odorless, removable, 
+               non-toxic and highly adhesive.
+            </div>
+            <li class="liAd">Includes 10 double-sided adhesives</li>
+            <li class="liAd">Retains stickiness for 1-7 days depending on placement and skin type.</li>
+            <li class="liAd">Includes Free Shipping & 90-Day Money-Back Guarantee.</li>
+         </div>
+         <div class="retailLarge">
+            <div class="retailText">Retail $20</div>
+            <div class="onlyText">Only $12</div>
+         </div>
+      </div>
+   </div>
+</div> {% endcomment %}
+<!--   <div id="checkoutTwo">
+   <div class="checkoutTotal">Total: {{ cart.total_price | money }}</div>
+   <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+   </div> -->
+{% comment %} <div id="checkoutOneBlueTwo">
+   <div class="checkoutTotal">Total: $97.00</div>
+   <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+</div>
+<div id="checkoutOneWhiteTwo">
+   <div class="checkoutTotal">Total: $97.00</div>
+   <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+</div>
+<div id="checkoutThreeBlueTwo">
+   <div class="checkoutTotal">Total: $249.99</div>
+   <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+</div>
+<div id="checkoutThreeWhiteTwo">
+   <div class="checkoutTotal">Total: $249.99</div>
+   <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+</div>
+<div id="checkoutFiveBlueTwo">
+   <div class="checkoutTotal">Total: $357.00</div>
+   <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+</div>
+<div id="checkoutFiveWhiteTwo">
+   <div class="checkoutTotal">Total: $357.00</div>
+   <button class="orangeCheckoutBtn" onclick="myFunction()">CHECKOUT</button>
+</div> {% endcomment %}
+
+
+
+<script>
+  class PatchColor {
+   
+    constructor() {
+      this.radiobtns;
+      this.activeColor;
+      this.subPrice = "$155.00";
+      this.checkoutContainerNames = ['checkoutOneBlue',
+                                  'checkoutOneWhite',
+                                  'checkoutThreeBlue',
+                                  'checkoutThreeWhite',
+                                  'checkoutFiveBlue',
+                                  'checkoutFiveWhite'];
+      this.hiddenIDs = document.querySelectorAll("#firstCheckoutForms input[type=hidden]");
+      this.totalContainers = document.querySelectorAll(".checkoutTotal");
+      this.checkoutContainers = [];
+      this.setupPatchColorPicker();
+
+            // initial price display
+      this.orderNowButtons = document.querySelectorAll(".blueOrderBtnNew");
+
+      this.orderNowButtons.forEach((el) => {
+         el.addEventListener('click', (event) => { this.updateCheckout() });
+      });
+    }
+    
+    choosePatchColor(e) {
+      this.activeColor = e.target.value;
+      this.subPrice = e.target.dataset.total;
+      console.log(this);
+
+      this.updateCheckout();
+    }
+    
+    getPatchColor() {
+      return this.activeColor;
+    }
+    
+    setupPatchColorPicker() {
+      this.radiobtns = document.querySelectorAll("#colorpickercontainer input[type='radio']");
+      this.radiobtns.forEach( (e) => {
+        e.addEventListener('change', (event) => this.choosePatchColor(event) );
+      });
+
+      this.checkoutContainerNames.forEach((e) => {
+        this.checkoutContainers.push(document.getElementById(e));
+      });
+      this.updateCheckout();
+      
+    }
+
+    submitForm(e) {
+      e.preventDefault();
+      console.log(e);
+      
+    }
+
+    updateCheckout() {
+      
+      
+      this.hiddenIDs.forEach((e) => {
+        e.value = this.activeColor;
+      });
+
+      this.totalContainers.forEach((e) => {
+        e.innerHTML = `Total: ${ this.subPrice }`;
+      })
+      // ajaxify cart doesn't work with template literals
+      /* let output = `
+          <div class="checkoutTotal">Total: ${ this.subPrice } </div>
+          <form method="post" action="/cart/add" onclick="checkOneB1()">
+            <input type="hidden" name="id" value="${ this.activeColor }" />
+            <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+          </form>
+      `*/
+
+      /*this.checkoutContainers.forEach((e) => {
+        e.innerHTML = output;
+      });*/
+      
+    }
+  }
+  var patchcolor = new PatchColor();
+</script>

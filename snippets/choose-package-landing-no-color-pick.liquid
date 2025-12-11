@@ -1,0 +1,274 @@
+<div id="newPatchesGroup">
+  <div class="getYoursHeaderNew">The Relief You’ve Been Waiting For</div>
+  <div class="getYoursTextNew">
+   For every purchase of a 3-pack or 5-pack, we will proudly donate a patch to a veteran. Your support helps us give back to those who have served our country. Thank you for joining us in this mission!
+  </div>
+
+  {% if page.url contains "the-truth-about-cancer" %}
+    <div style="margin-top: 1em; max-width: 800px; margin: 0 auto 1em;">
+      <h3 style="text-align: center;">Offer Expires in:
+      </h3>
+      {% render 'countdown-timer' %}
+    </div>
+  {% endif %}
+
+  <div class="newBundleGrid">
+    {% for product in thecollection %}
+      <div class="newBundleItemDiv">
+
+
+        {% for image in product.images limit:1 %}
+          <img class="newPatchImg" src="{{ image.src | product_img_url: 'large' }}">
+        {% endfor %}
+        <div class="bundle-content">
+          <div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}
+          </div>
+          <div class="newBundleDesc" href="{{ product.url | within: collection }}">
+            {{ product.description }}
+            {% comment %}<ul style="margin-top: -4px;">
+              <li>1-Year product warranty</li>
+              <li>FREE storage box</li>
+              <li>Placement instructions</li>
+            </ul>{% endcomment %}
+          </div>
+
+          {% if product.compare_at_price %}
+            <div class="compareAtPrice">Normally
+              <del>{{ product.compare_at_price_min | money_without_trailing_zeros }}
+              </del>
+            </div>
+          {% endif %}
+          <div class="newBundlePriceDiv">Now Only:
+            <span class="product-price">{{ product.price | money }}
+            </span>
+          </div>
+          {% comment %}
+            <div class="greenPercent">You Save 18%</div>
+          {% endcomment %}
+          {% comment %} <div class="newBundleDescTruck">Free USA Shipping
+            <img class="fastTruck" src="{{ 'fastTruck.svg' | asset_url }}" alt="truck"/></div> {% endcomment %}
+          <!--         <form class="newBundleFormOne" method="post" action="/cart/add">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+          <input type="submit" value="ORDER NOW" class="blueOrderBtn" onclick="myFunction()"/>
+          </form> -->
+          {% comment %}
+            <button class="blueOrderBtnNew"  data-product-index="{{ forloop.index0 }}">ORDER NOW</button>
+          {% endcomment %}
+
+          
+          
+          <form method="post" action="/cart/add" onclick="checkOneB1()">
+            <input type="hidden" name="id" id="submitvariantid" value="{{ product.variants.first.id }}"/>
+            <input type="submit" value="Order Now" class="orangeCheckoutBtn" onclick="cartHop()"/>
+            {% render 'paywhirl-plan-selector', product: product %}
+          </form>
+          
+
+            <small>{{ product.metafields.custom.stock_notification }}</small>
+
+
+          {% if forloop.index0 == 1 %}
+            <img class="ribbon" src="{{ 'orangeRibbon.svg' | asset_url }}" alt="ribbon"/>
+          {% endif %}
+          {% if forloop.index0 == 2 %}
+            <img class="ribbon" src="{{ 'newGreenRibbon.svg' | asset_url }}" alt="ribbon"/>
+          {% endif %}
+        </div>
+      </div>
+
+      <div id="colorPickerProduct{{ forloop.index0 }}" hidden class="patchColorPickerContainer" data-product-index="{{ forloop.index0 }}">
+        <div>
+          <div class="colorTitle">Next Step - Select Color</div>
+          <div class="big-radios">
+            {% for variant in product.variants limit:1 %}
+              <label for="{{ variant.option1 }}patch{{ variant.id }}" class="color-radio-label">
+                <div class="extraText">{{ variant.option1 }}
+                </div>
+                {% capture imgsource %}var{{ variant.option1 }}
+                  .png{% endcapture %}
+                <img src="{{ variant | img_url: '250x250' }}">
+                <input type="radio" id="{{ variant.option1 }}patch{{ variant.id }}" name="patchcolor" value="{{ variant.id }}" data-total="{{ variant.price | money}}" autocomplete="off">
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+    {% endfor %}
+  </div>
+</div>
+
+
+<div id="firstCheckoutForms">
+  <div id="checkoutOneBlue" style="justify-content: center;">
+    <div class="checkoutTotal">Total:
+      <span id="totalDispB1"></span>
+    </div>
+    {% for product in thecollection limit:1 %}
+      <form method="post" action="/cart/add" onclick="checkOneB1()">
+        <input type="hidden" name="id" id="submitvariantid" value="{{ product.variants.first.id }}"/>
+        <input type="submit" value="Choose Color" class="orangeCheckoutBtn inactive" onclick="cartHop()"/>
+      </form>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+<script>
+  // Showing the color picker div
+  var orderButtons = document.querySelectorAll('.blueOrderBtnNew');
+  orderButtons.forEach((e) => {
+    e.addEventListener('click', showColorPicker);
+  })
+
+  var patchColorPickers = document.querySelectorAll(".patchColorPickerContainer");
+  var newBundleItemDivs = document.querySelectorAll(".newBundleItemDiv");
+  var variant = document.getElementById("submitvariantid");
+  var submitButton = document.querySelector(".orangeCheckoutBtn");
+
+  function activateSubmit() {
+
+    if (variant.value) {
+      console.log(variant);
+      submitButton.innerHTML = "CHECKOUT";
+      submitButton.value = "CHECKOUT";
+      submitButton.classList.remove("inactive");
+    }
+  }
+
+  function showColorPicker(e) {
+    let targetIndex = e.target.dataset['productIndex'];
+    patchColorPickers.forEach((el) => {
+      el.hidden = true;
+    })
+    newBundleItemDivs.forEach((el) => {
+      el.classList.add('inactive');
+    })
+    let currentColorPicker = document.getElementById("colorPickerProduct" + targetIndex);
+    newBundleItemDivs[targetIndex].classList.remove('inactive');
+
+    patchcolor.price = e
+      .target
+      .parentNode
+      .querySelector(".product-price")
+      .innerHTML;
+
+    currentColorPicker.hidden = ! currentColorPicker.hidden;
+    currentColorPicker.scrollIntoView({behavior: 'smooth'});
+    document.getElementById("checkoutOneBlue").style.display = "flex";
+  }
+
+  var colorSelectorRadios = document.querySelectorAll(".color-radio-label input[type=radio]");
+  colorSelectorRadios.forEach((el) => {
+    el.addEventListener('change', checkedLabel);
+  });
+
+  function checkedLabel(e) {
+    colorSelectorRadios.forEach((el) => {
+      el.parentNode.classList.remove('checked');
+    });
+    e
+      .target
+      .parentNode
+      .classList
+      .add('checked');
+    document.getElementById("checkoutOneBlue").scrollIntoView({behavior: 'smooth'});
+    activateSubmit();
+  }
+
+  class PatchColor {
+
+    constructor() {
+      this.radiobtns;
+      this.activeColor;
+      this.subPrice = "$150.00";
+      this.checkoutContainerNames = [
+        'checkoutOneBlue',
+        'checkoutOneWhite',
+        'checkoutThreeBlue',
+        'checkoutThreeWhite',
+        'checkoutFiveBlue',
+        'checkoutFiveWhite'
+      ];
+      this.hiddenIDs = document.querySelectorAll("#firstCheckoutForms input[type=hidden]");
+      this.totalContainers = document.querySelectorAll(".checkoutTotal");
+      this.checkoutContainers = [];
+      this.setupPatchColorPicker();
+
+// initial price display
+      this.orderNowButtons = document.querySelectorAll(".blueOrderBtnNew");
+
+      this.orderNowButtons.forEach((el) => {
+        el.addEventListener('click', (event) => {
+          this.updateCheckout()
+        });
+      });
+    }
+
+    set price(val) {
+      this.subPrice = val;
+      this.updateCheckout();
+
+    }
+    choosePatchColor(e) {
+      this.activeColor = e.target.value;
+      this.subPrice = e.target.dataset.total;
+
+// console.log(this);
+
+      this.updateCheckout();
+    }
+
+    getPatchColor() {
+      return this.activeColor;
+    }
+
+    setupPatchColorPicker() {
+      this.radiobtns = document.querySelectorAll(".patchColorPickerContainer input[type='radio']");
+      this.radiobtns.forEach((e) => {
+        e.addEventListener('change', (event) => this.choosePatchColor(event));
+      });
+
+      this.checkoutContainerNames.forEach((e) => {
+        this.checkoutContainers.push(document.getElementById(e));
+      });
+      this.updateCheckout();
+
+
+    }
+
+    submitForm(e) {
+      e.preventDefault();
+      console.log(e);
+    }
+
+    updateCheckout() {
+      this.hiddenIDs.forEach((e) => {
+        e.value = this.activeColor;
+      });
+
+      this.totalContainers.forEach((e) => {
+        e.innerHTML = `Total: ${
+          this.subPrice
+        }`;
+      })
+
+// ajaxify cart doesn't work with template literals
+
+/* let output = `
+          <div class="checkoutTotal">Total: ${ this.subPrice } </div>
+          <form method="post" action="/cart/add" onclick="checkOneB1()">
+            <input type="hidden" name="id" value="${ this.activeColor }" />
+            <input type="submit" value="CHECKOUT" class="orangeCheckoutBtn"/>
+          </form>
+      `*/
+
+/*this.checkoutContainers.forEach((e) => {
+        e.innerHTML = output;
+      });*/
+
+    }
+  }
+  var patchcolor = new PatchColor();
+</script>

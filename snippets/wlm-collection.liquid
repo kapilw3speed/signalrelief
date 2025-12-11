@@ -1,0 +1,25 @@
+{%- assign w_continue = 'no' -%}
+{% assign wlmHideItem_Collection = false %}{% assign wlmLockedTags301879 = false %}
+{% assign wlmLockedTags301878 = false %}
+
+
+{% assign wlmLockedTags301879 = false %}
+{% assign wlmLockedTags301878 = false %}
+{% for tag in customer.tags %}
+{% if tag == 'Medical' %}{% assign wlmLockedTags301879 = true %}{% endif %}
+{% if tag == 'medical-ws' %}{% assign wlmLockedTags301878 = true %}{% endif %}
+{% endfor %}
+
+
+{% if wlm-collection.id == 191536464005 or wlm-collection.id == 191558090885 or wlm-collection.id == 191559139461 or wlm-collection.id == 191720226949 or wlm-collection.id == 191558123653 or wlm-collection.id == 191559172229 or wlm-collection.id == 191720259717 or wlm-collection.id == 191558156421 or wlm-collection.id == 191559204997 or wlm-collection.id == 191720292485 or wlm-collection.id == 271197274245 or wlm-collection.id == 194476900485 or wlm-collection.id == 261969444997 or wlm-collection.id == 194385903749 or wlm-collection.id == 194386002053 or wlm-collection.id == 194386067589 or wlm-collection.id == 194386264197 or wlm-collection.id == 269530890373 or wlm-collection.id == 261924683909 or wlm-collection.id == 193443922053 or wlm-collection.id == 261899714693 or wlm-collection.id == 193591148677 or wlm-collection.id == 193602388101 or wlm-collection.id == 268589531269 or wlm-collection.id == 261852070021 or wlm-collection.id == 192290062469 or wlm-collection.id == 263040761989 or wlm-collection.id == 268316573829 or wlm-collection.id == 180227670149 or wlm-collection.id == 262810042501 or wlm-collection.id == 273081794693 or wlm-collection.id == 191537807493 or wlm-collection.id == 190163779717 or wlm-collection.id == 261925306501 or wlm-collection.id == 269565264005 or wlm-collection.id == 264066957445 or wlm-collection.id == 267949342853  %}
+{% if customer %}
+{% if wlmLockedTags301878 or wlmLockedTags301879 %}{% assign wlmHideItem_Collection = true %} {% else %} {% assign wlmHideItem_Collection = false %} 
+{% endif %}
+{% endif %}
+{% endif %}
+
+
+
+{% if wlmHideItem_Collection == true %}{% continue %}{% endif %}
+
+{%- if wlm_is_render == 'yes' -%}{{- w_continue -}}{%-endif-%}

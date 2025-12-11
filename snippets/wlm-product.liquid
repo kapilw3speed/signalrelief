@@ -1,0 +1,29 @@
+{%- assign w_continue = 'no' -%}
+{% assign wlmHideItem_Product = false %}{% assign wlmLockedTags301879 = false %}
+{% assign wlmLockedTags301878 = false %}
+{% for tag in customer.tags %}
+{% if tag == 'Medical' %}{% assign wlmLockedTags301879 = true %}{% endif %}
+{% if tag == 'medical-ws' %}{% assign wlmLockedTags301878 = true %}{% endif %}
+{% endfor %}
+
+
+{% if wlm-product.collections %}
+
+                            {% for c in wlm-product.collections %}
+{% if c.id == 191536464005 or c.id == 191558090885 or c.id == 191559139461 or c.id == 191720226949 or c.id == 191558123653 or c.id == 191559172229 or c.id == 191720259717 or c.id == 191558156421 or c.id == 191559204997 or c.id == 191720292485 or c.id == 271197274245 or c.id == 194476900485 or c.id == 261969444997 or c.id == 194385903749 or c.id == 194386002053 or c.id == 194386067589 or c.id == 194386264197 or c.id == 269530890373 or c.id == 261924683909 or c.id == 193443922053 or c.id == 261899714693 or c.id == 193591148677 or c.id == 193602388101 or c.id == 268589531269 or c.id == 261852070021 or c.id == 192290062469 or c.id == 263040761989 or c.id == 268316573829 or c.id == 180227670149 or c.id == 262810042501 or c.id == 273081794693 or c.id == 191537807493 or c.id == 190163779717 or c.id == 261925306501 or c.id == 269565264005 or c.id == 264066957445 or c.id == 267949342853 %} 
+{% if customer %}
+{% if wlmLockedTags301878 or wlmLockedTags301879 %}{% assign  wlmHideItem_Product = true %}{% else %}{% assign wlmHideItem_Product = false %}{% endif %}
+{% endif %}
+
+{% endif %}
+{% endfor %}{% endif %}
+{% if wlm-product.id == 7032051695749 or wlm-product.id == 7003764424837 or wlm-product.id == 6622718722181 or wlm-product.id == 7086907228293 or wlm-product.id == 4976141697157 or wlm-product.id == 6808639963269 or wlm-product.id == 6808639996037 or wlm-product.id == 6627145318533 or wlm-product.id == 4843023728773 or wlm-product.id == 5157953601669 or wlm-product.id == 4998142623877 or wlm-product.id == 5158047252613 or wlm-product.id == 5158050496645 or wlm-product.id == 5161842507909 or wlm-product.id == 6756544708741 %} 
+{% if customer %}
+{% assign  wlmHideItem_Product = true %}{% endif %}
+{% endif %}
+
+
+
+{% if wlmHideItem_Product == true %}{% continue %}{% endif %}
+
+{%- if wlm_is_render == 'yes' -%}{{- w_continue -}}{%-endif-%}

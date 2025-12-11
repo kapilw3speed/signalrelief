@@ -1,0 +1,42 @@
+<div style="text-align: center;">
+<h3>Feeling is believing!</h3>
+<p>Read what our customers have to say – then experience it for yourself!</p>
+{% comment %} {% if product.metafields.loox.num_reviews %}
+<script id="looxSchemaJson" type="application/ld+json">
+{
+	"@context": "http://schema.org",
+	"@type": "Product",
+	"@id": {{ canonical_url | json }},
+	"aggregateRating": {
+		"@type": "AggregateRating",
+		"ratingValue": "{{ product.metafields.loox.avg_rating }}",
+		"reviewCount": "{{ product.metafields.loox.num_reviews }}"
+	},
+	"name": {{ product.title | json }}
+}
+</script>
+{% endif %} {% endcomment %}
+ 
+<!-- <div
+	id="looxReviews"
+	data-limit="8"
+	{% if section.settings.aggregated %}data-loox-aggregate{% endif %}
+	{% if section.settings.only_photos %}data-mode="img"{% endif %}
+	
+	data-product-thumbnails="false"
+	style="margin:0 auto;max-width:{{section.settings.maxwidth}}px;"
+>
+
+</div> -->
+
+<script type="text/javascript">
+	(function e(){var e=document.createElement("script");e.type="text/javascript",e.async=!0,
+		e.src="//staticw2.yotpo.com/ieU8U0v7nnaUDIOMhDGikkiWGv3o1PTlesSAFMwX/widget.js";var t=document.getElementsByTagName("script")[0];
+		t.parentNode.insertBefore(e,t)})();
+</script>
+<div id="yotpo-testimonials-custom-tab"></div>
+
+<a data-anchorid="find-your-fit" class="anchor-link btn" style="margin-bottom: 1em;">Try it Risk-Free</a>
+	{% comment %} <div id="looxCarousel" data-show-more="true"></div> {% endcomment %}
+	
+</div>
