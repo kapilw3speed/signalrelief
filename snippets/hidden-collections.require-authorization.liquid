@@ -76,7 +76,8 @@ To remove please click "Remove from store" in our app.
     , "secureToken": {{ _json_secure_token | json }}
   }
   </script>
-  <script>
+
+  <script type="lazyJs">
   if (!window.__hidden_banner_ran) {
     window.__hidden_banner_ran = true;
     var hiddenCollectionsDataElement = document.getElementById('hidden-collections-data');

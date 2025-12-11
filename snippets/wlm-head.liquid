@@ -1,4 +1,12 @@
-<script type='text/javascript' src='/apps/wlm/js/wlm-1.1.js'></script>
+
+ {%- assign w3_script_type = '' -%}
+  {%- assign w3_css_type = '' -%}
+  {%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {%- assign w3_script_type = ' type="lazyJs"' -%}
+      {%- assign w3_css_type = ' data-' -%}
+  {%- endunless -%}
+
+<script {{ w3_script_type }} src='/apps/wlm/js/wlm-1.1.js'></script>
 {% assign wlmEnabled = true %}
 {% assign wlmLockON = false %}
 {% assign wlmRedirectURL = '' %} 
@@ -76,7 +84,7 @@
 {% capture wlm_check_hide %}{% include 'wlm-hideByLink' %}{% endcapture %}{% unless wlm_check_hide contains 'Liquid error' %}{% include 'wlm-hideByLink' %}{% endunless %}
 
 {% if wlmLockON %}<meta name='robots' content='NOINDEX,NOFOLLOW,NOARCHIVE,NOSNIPPET,NOODP,NOYDIR' />{% endif %}
-<script type='text/javascript'>
+<script {{ w3_script_type }}>
 {% if wlmLockON %}
 wlm.navigate('{{ wlmRedirectURL}}');
 {% else %}

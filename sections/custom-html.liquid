@@ -1,14 +1,17 @@
-<div id="custom-html-section">  
+<div id="custom-html-section 00000">  
     {%- if section.settings.title != blank -%}
     <div class="custom-title"><h2>{{section.settings.title}}</h2></div>  
     {%- endif -%}    
-    <div class="custom-code">{{section.settings.custom_html}}</div>
+    <div class="custom-code">{{section.settings.custom_html  | replace: '<img', '<img loading="lazy"'  }}</div>
   </div>
+
   <style> 
     #custom-section{position:relative;}
     .custom-title{text-align:center;}
     .hura-credit{text-align:right;font-size:11px; margin-bottom:20px;font-style:italic;}
   </style>
+  
+  
    
   {% schema %}
     {

@@ -51,7 +51,7 @@
                     {%- if item.object_type == 'article' and item.image -%}
                       {%- assign img_url = item.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
                       <img class="grid-product__image lazyload"
-                          data-src="{{ img_url }}"
+                          src="{{ item.image | image_url: width: 365, format: 'webp'  }}"
                           data-widths="[180, 360, 540]"
                           data-aspectratio="{{ item.image.aspect_ratio }}"
                           data-sizes="auto"

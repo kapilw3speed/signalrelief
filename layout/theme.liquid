@@ -26,17 +26,51 @@
   <link rel="dns-prefetch" href="https://maps.googleapis.com">
   <link rel="dns-prefetch" href="https://maps.gstatic.com">
 
-  <link rel="stylesheet" href="https://use.typekit.net/trx8wbz.css">
+
+
+<style>
+  @import url("https://p.typekit.net/p.css?s=1&k=trx8wbz&ht=tk&f=36649.36650.36656&a=88976661&app=typekit&e=css");
+
+  @font-face {
+  font-family:"urw-form";
+  src:url("https://use.typekit.net/af/bec058/00000000000000007735a804/30/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i4&v=3") format("woff2"),url("https://use.typekit.net/af/bec058/00000000000000007735a804/30/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i4&v=3") format("woff"),url("https://use.typekit.net/af/bec058/00000000000000007735a804/30/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i4&v=3") format("opentype");
+  font-display:auto;font-style:italic;font-weight:400;font-stretch:normal;
+  }
+
+  @font-face {
+  font-family:"urw-form";
+  src:url("https://use.typekit.net/af/45ecb0/00000000000000007735a7e3/30/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3") format("woff2"),url("https://use.typekit.net/af/45ecb0/00000000000000007735a7e3/30/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3") format("woff"),url("https://use.typekit.net/af/45ecb0/00000000000000007735a7e3/30/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3") format("opentype");
+  font-display:auto;font-style:normal;font-weight:400;font-stretch:normal;
+  }
+
+  @font-face {
+  font-family:"urw-form";
+  src:url("https://use.typekit.net/af/63a8e1/00000000000000007735a815/30/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3") format("woff2"),url("https://use.typekit.net/af/63a8e1/00000000000000007735a815/30/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3") format("woff"),url("https://use.typekit.net/af/63a8e1/00000000000000007735a815/30/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3") format("opentype");
+  font-display:auto;font-style:normal;font-weight:700;font-stretch:normal;
+  }
+
+</style>
+ 
+
+  {%- assign w3_script_type = '' -%}
+  {%- assign w3_css_type = '' -%}
+  {%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {%- assign w3_script_type = ' type="lazyJs"' -%}
+      {%- assign w3_css_type = ' data-' -%}
+      {% render 'w3_header' %}
+  {%- endunless -%}
+
+   <link rel="stylesheet" {{w3_css_type}}href="https://use.typekit.net/trx8wbz.css">
 
   <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script {{ w3_script_type }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-K76PL9F');</script>
   <!-- End Google Tag Manager -->
 <!-- CPG Click Scripts -->
-  <script type="text/javascript">
+  <script {{ w3_script_type }}>
         //DO NOT REMOVE - DRIVES REVENUE
         var AddShoppersWidgetOptions = { 'loadCss': false, 'pushResponse': false };
             (!function(){
@@ -48,10 +82,10 @@
                 document.getElementsByTagName("head")[0].appendChild(t)
             }());
         </script>
-  <script type="text/javascript"
+  <script {{ w3_script_type }}
     src="https://www.cdjbf8trk.com/scripts/sdk/everflow.js"></script>
 
-<script type="text/javascript">
+<script {{ w3_script_type }}>
 EF.click({
     offer_id: EF.urlParameter('oid'),
     affiliate_id: EF.urlParameter('affid'),
@@ -72,7 +106,7 @@ EF.click({
         event_key: 'a1128f76-499f-4aad-bb62-3d6e6c369ef1'
       };
     </script>
-    <script src="https://res4.applovin.com/p/l/loader.iife.js" async></script>
+    <script {{ w3_script_type }} src="https://res4.applovin.com/p/l/loader.iife.js" async></script>
   
   {%- if settings.favicon != blank -%}
     <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png" />
@@ -87,12 +121,31 @@ EF.click({
   {%- render 'social-meta-tags' -%}
 
   {%- render 'font-face' -%}
+
+  {% comment %} {{ 'theme.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+  {% if template contains 'index' -%}
+  {%- render 'index-css' -%}
+{%- elsif template contains 'product' -%}
+  {%- render 'product-css' -%}
+{%- elsif template contains 'collection' -%}
+  {%- render 'collection-css' -%}
+{%- endif %}
+
+  
+{% if template contains 'index' or template contains 'product' or template contains 'collection' -%}
+  {{ 'theme.css' | asset_url | stylesheet_tag | replace: 'href=', 'data-href=' }}
+{%- else -%}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
+{%- endif %}
+
+
   {%- render 'css-variables' -%}
+  {% render 'custom-css' %}
 
 
-  {{ '2021motion.css' | asset_url | stylesheet_tag }}
-  {{ '2023-css.css' | asset_url | stylesheet_tag }}
+  {{ '2021motion.css' | asset_url | stylesheet_tag | replace: 'href=', 'data-href=' }}
+  {{ '2023-css.css' | asset_url | stylesheet_tag | replace: 'href=', 'data-href=' }}
 
 
   <script>
@@ -135,21 +188,44 @@ EF.click({
   </script>
 
   {% unless request.design_mode %}{% include 'wlm-head' %}{% endunless %}
-{{ content_for_header }}
+
+  {%- if request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {{ content_for_header }}
+  {%- else -%}
+      {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
+          <template id="custom-content-header" style="display:none;">
+  
+              {{ content_for_header2 }}
+  
+          </template>
+  
+          <script type="lazyJs">
+              customProcessor.processContentHeader();
+          </script>
+  
+  {%- endif -%}
+
+
 {%- render 'bold-common' -%}
 {%- render 'bold-includes' -%}
 
-  <script src="{{ 'vendor-scripts-v13.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+  {% if template contains 'product' -%}
+        <script src="{{ 'vendor-scripts-v13.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+{%- else -%}
+        <script {{ w3_script_type }} src="{{ 'vendor-scripts-v13.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+{%- endif %}
+
+  
 
   {%- if shop.enabled_currencies.size > 1 -%}
-    <link rel="preload" as="style" href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="stylesheet" href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}">
+    {% comment %} <link rel="preload" as="style" href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}" onload="this.onload=null;this.rel='stylesheet'"> {% endcomment %}
+    <link rel="stylesheet" {{ w3_css_type }}href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}">
   {%- endif -%}
 
-  <script src="{{ 'theme.min.js' | asset_url }}" defer="defer"></script>
+  <script {{ w3_script_type }} src="{{ 'theme.min.js' | asset_url }}" defer="defer"></script>
 
   {%- if request.page_type contains 'customers/' -%}
-    <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+    <script{{ w3_script_type }}  src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
   {%- endif -%}
 
 
@@ -159,13 +235,13 @@ EF.click({
 	{{ shop.metafields.loox["global_html_head"] }}
 
 <!-- Yotpo JavaScript > Layout > theme.liquid -->
-<script type="text/javascript">(function e(){var e=document.createElement("script");e.type="text/javascript"
+<script {{ w3_script_type }}>(function e(){var e=document.createElement("script");e.type="text/javascript"
 ,e.async=true,e.src="//staticw2.yotpo.com/ieU8U0v7nnaUDIOMhDGikkiWGv3o1PTlesSAFMwX/widget.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)})();</script>
 <!-- End of Yotpo JavaScript -->  
   
   
   {% render 'shogun-head' %}
-<script async type="text/javascript">
+<script async {{ w3_script_type }}>
     function zync_call() {
         var z = document.createElement("script");
         var zmpID="signal-relief";
@@ -192,13 +268,32 @@ EF.click({
 </script>
 
 <!-- Anti-flickering script -->
-<script>
+<script {{ w3_script_type }}>
 var  timeout = 3000; // Timeout value to remove the flicker (in milliseconds)
 !function(h,i,d,e){var  t,n=h.createElement("style");n.id=e,n.innerHTML="body{opacity:0}",h.head.appendChild(n),t=d,i.rmfk=function(){var  t=h.getElementById(e);t&&t.parentNode.removeChild(t)},setTimeout(i.rmfk,t)}(document,window,timeout,"abhide");
 </script>
 
 <!-- Mida A/B Testing Script (Place in <HEAD> for speed & no flicker) -->
-<script type="text/javascript" async src="https://cdn.mida.so/js/optimize.js?key=w4xzAaNEd59OndVy9G2p7g"></script>
+<script {{ w3_script_type }} async src="https://cdn.mida.so/js/optimize.js?key=w4xzAaNEd59OndVy9G2p7g"></script>
+
+
+
+
+
+
+{%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+    {% capture custom_header %}
+        <template id="custom-header" style="display:none;">
+
+        </head> 
+
+        </template>
+    {% endcapture %}
+{{ custom_header }}
+<script type="lazyJs">
+    customProcessor.processCustomHeader();
+</script>
+{% endunless %}
 
 </head>
 
@@ -247,15 +342,15 @@ var  timeout = 3000; // Timeout value to remove the flicker (in milliseconds)
 {% comment %}  {% render 'kustomer' %} {% endcomment %}
 	{{ shop.metafields.loox["global_html_body"] }}
 
-  <script async type="text/javascript" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=UHNMUe"></script>
+  <script async {{ w3_script_type }} src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=UHNMUe"></script>
 
 {% render 'quantity-breaks-now', customer: customer, template: template, product: product, cart: cart %}
 {% render 'paywhirl-main' %}
   
-  <script src="https://cdn-widgetsrepository.yotpo.com/v1/loader/z6fiDxZwXy_S1fc7K_NZvQ" async></script>
+  <script {{ w3_script_type }} src="https://cdn-widgetsrepository.yotpo.com/v1/loader/z6fiDxZwXy_S1fc7K_NZvQ" async></script>
 
 
-  <script src="{{ 'customscripts.js' | asset_url }}" defer="defer"></script>
+  <script {{ w3_script_type }} src="{{ 'customscripts.js' | asset_url }}" defer="defer"></script>
         {% render 'spurit_sia_theme_snippet' %}
 <!-- WPD Start -->
                 {% if customer.tags.size > 0 and template != 'cart' %}
@@ -281,13 +376,13 @@ var  timeout = 3000; // Timeout value to remove the flicker (in milliseconds)
                  {% include 'wcp_cart' %}
                {% endif %}
                <!-- WPD End -->
-  <script defer>
+  <script {{ w3_script_type }} defer>
 /* >> TriplePixel :: start*/
 window.TriplePixelData={TripleName:"signalrelief.myshopify.com",ver:"2.11",plat:"SHOPIFY",isHeadless:false},function(W,H,A,L,E,_,B,N){function O(U,T,P,H,R){void 0===R&&(R=!1),H=new XMLHttpRequest,P?(H.open("POST",U,!0),H.setRequestHeader("Content-Type","application/json")):H.open("GET",U,!0),H.send(JSON.stringify(P||{})),H.onreadystatechange=function(){4===H.readyState&&200===H.status?(R=H.responseText,U.includes(".txt")?eval(R):P||(N[B]=R)):(299<H.status||H.status<200)&&T&&!R&&(R=!0,O(U,T-1,P))}}if(N=window,!N[H+"sn"]){N[H+"sn"]=1,L=function(){return Date.now().toString(36)+"_"+Math.random().toString(36)};try{A.setItem(H,1+(0|A.getItem(H)||0)),(E=JSON.parse(A.getItem(H+"U")||"[]")).push({u:location.href,r:document.referrer,t:Date.now(),id:L()}),A.setItem(H+"U",JSON.stringify(E))}catch(e){}var i,m,p;A.getItem('"!nC`')||(_=A,A=N,A[H]||(E=A[H]=function(t,e,a){return void 0===a&&(a=[]),"State"==t?E.s:(W=L(),(E._q=E._q||[]).push([W,t,e].concat(a)),W)},E.s="Installed",E._q=[],E.ch=W,B="configSecurityConfModel",N[B]=1,O("https://conf.config-security.com/model",5),i=L(),m=A[atob("c2NyZWVu")],_.setItem("di_pmt_wt",i),p={id:i,action:"profile",avatar:_.getItem("auth-security_rand_salt_"),time:m[atob("d2lkdGg=")]+":"+m[atob("aGVpZ2h0")],host:A.TriplePixelData.TripleName,plat:A.TriplePixelData.plat,url:window.location.href,ref:document.referrer,ver:A.TriplePixelData.ver},O("https://api.config-security.com/event",5,p),O("https://whale.camera/live/dot.txt",5)))}}("","TriplePixel",localStorage);
 /* << TriplePixel :: end*/
 </script>
 <!-- Minty Onsite Script -->
-  <script>
+  <script {{ w3_script_type }}>
   (function() {
     var script = document.createElement('script');
     script.id = 'minty-onsite-script';
@@ -297,6 +392,15 @@ window.TriplePixelData={TripleName:"signalrelief.myshopify.com",ver:"2.11",plat:
     document.head.appendChild(script);
   })();
   </script>
+
+  {% section 'sezzle-widget' %}
+
+  <script {{ w3_script_type }} src='https://widget.sezzle.com/v1/javascript/price-widget?uuid=a31f3e1b-5bac-4d2d-8ac6-11a8b96cf808'></script>
+
+
+  {%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+    {% render 'w3_footer' %}
+{%- endunless -%}    
   </body>
 </html>
 
@@ -306,6 +410,3 @@ window.TriplePixelData={TripleName:"signalrelief.myshopify.com",ver:"2.11",plat:
 
 {% section 'sezzle-widget' %} {% endcomment %}
 
-{% section 'sezzle-widget' %}
-
-<script src='https://widget.sezzle.com/v1/javascript/price-widget?uuid=a31f3e1b-5bac-4d2d-8ac6-11a8b96cf808'></script>

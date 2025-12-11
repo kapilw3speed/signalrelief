@@ -1,4 +1,12 @@
-<script>
+  {%- assign w3_script_type = '' -%}
+  {%- assign w3_css_type = '' -%}
+  {%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {%- assign w3_script_type = ' type="lazyJs"' -%}
+      {%- assign w3_css_type = ' data-' -%}
+  {%- endunless -%}
+
+
+<script {{ w3_script_type }}>
   if(typeof(Spurit) === 'undefined'){
     var Spurit = {};
   }
@@ -30,5 +38,5 @@
   }
 </script>
 
-    <script src="https://cdn-spurit.com/shopify-apps/installment-payments/common.js"></script>
+    <script {{ w3_script_type }}  src="https://cdn-spurit.com/shopify-apps/installment-payments/common.js"></script>
     <link href="https://cdn-spurit.com/shopify-apps/installment-payments/common.css" rel="stylesheet" type="text/css" media="all">

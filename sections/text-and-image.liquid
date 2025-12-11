@@ -18,7 +18,8 @@
                 <div class="image-wrap" style="height: 0; padding-bottom: {{ 100 | divided_by: section.settings.image.aspect_ratio }}%;">
                   {%- assign img_url = section.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
                   <img class="feature-row__image lazyload"
-                    data-src="{{ img_url }}"
+                    src="{{ section.settings.image | image_url: width: 700, format: 'webp' }}"
+                    loading="lazy"
                     data-widths="[180, 360, 540, 750, 900, 1080]"
                     data-aspectratio="{{ section.settings.image.aspect_ratio }}"
                     data-sizes="auto"
