@@ -1,0 +1,855 @@
+{% doc %}
+  @prompt
+    This “Doctor Testimonials” section should display a clean horizontal row of video cards, each featuring a doctor’s image, name, and quote. The section title, “Doctor Testimonials,” appears centered at the top. On desktop, the layout shows three cards side by side. On mobile, the cards become a horizontal scroll carousel that snaps smoothly as users swipe. Subtle left and right arrow icons appear on mobile to indicate that more testimonials can be scrolled through.
+    
+    Each card includes a thumbnail image or video preview, a small overlay label in the bottom-left corner showing the doctor’s name and logo, and a short quote below. The thumbnail should be clickable to either play the video inline or open it in a lightbox modal. The design should include rounded corners, soft shadows, and clear typography. Cards should be responsive, loading efficiently with lazy loading for images or videos. The arrows should fade out when the user reaches the end of the scroll.
+    
+    This entire section should be coded as a reusable, responsive Shopify module with adjustable settings such as the number of columns, autoplay, and video source options. It should look great across all screen sizes and make it intuitive to scroll through doctor testimonials with smooth transitions and consistent spacing., can we put the names below in the the video and in the quote section?
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-doctor-testimonials-{{ ai_gen_id }} {
+    padding: 60px 20px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-doctor-testimonials__container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-doctor-testimonials__title-{{ ai_gen_id }} {
+    text-align: center;
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 40px;
+  }
+
+  .ai-doctor-testimonials__wrapper-{{ ai_gen_id }} {
+    position: relative;
+  }
+
+  .ai-doctor-testimonials__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat({{ block.settings.columns_desktop }}, 1fr);
+    gap: 30px;
+  }
+
+  .ai-doctor-testimonials__card-{{ ai_gen_id }} {
+    background: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ai-doctor-testimonials__card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-doctor-testimonials__video-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .ai-doctor-testimonials__thumbnail-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-doctor-testimonials__placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f4f4;
+  }
+
+  .ai-doctor-testimonials__placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-doctor-testimonials__play-button-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+
+  .ai-doctor-testimonials__video-wrapper-{{ ai_gen_id }}:hover .ai-doctor-testimonials__play-button-{{ ai_gen_id }} {
+    background-color: rgba(255, 255, 255, 1);
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  .ai-doctor-testimonials__play-icon-{{ ai_gen_id }} {
+    width: 0;
+    height: 0;
+    border-left: 20px solid {{ block.settings.play_button_color }};
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 4px;
+  }
+
+  .ai-doctor-testimonials__overlay-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ai-doctor-testimonials__logo-{{ ai_gen_id }} {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  .ai-doctor-testimonials__content-{{ ai_gen_id }} {
+    padding: 20px;
+  }
+
+  .ai-doctor-testimonials__name-{{ ai_gen_id }} {
+    font-size: {{ block.settings.name_size }}px;
+    color: {{ block.settings.name_color }};
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  .ai-doctor-testimonials__quote-{{ ai_gen_id }} {
+    font-size: {{ block.settings.quote_size }}px;
+    color: {{ block.settings.quote_color }};
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .ai-doctor-testimonials__modal-{{ ai_gen_id }} {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .ai-doctor-testimonials__modal-{{ ai_gen_id }}.active {
+    display: flex;
+  }
+
+  .ai-doctor-testimonials__modal-content-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    background-color: #000;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ai-doctor-testimonials__modal-video-{{ ai_gen_id }} {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .ai-doctor-testimonials__modal-close-{{ ai_gen_id }} {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 32px;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+  }
+
+  .ai-doctor-testimonials__modal-close-{{ ai_gen_id }}:hover {
+    opacity: 0.7;
+  }
+
+  .ai-doctor-testimonials__arrows-{{ ai_gen_id }} {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-doctor-testimonials-{{ ai_gen_id }} {
+      padding: 40px 0;
+    }
+
+    .ai-doctor-testimonials__title-{{ ai_gen_id }} {
+      padding: 0 20px;
+      margin-bottom: 30px;
+    }
+
+    .ai-doctor-testimonials__wrapper-{{ ai_gen_id }} {
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .ai-doctor-testimonials__grid-{{ ai_gen_id }} {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 20px;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .ai-doctor-testimonials__grid-{{ ai_gen_id }}::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ai-doctor-testimonials__card-{{ ai_gen_id }} {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+    }
+
+    .ai-doctor-testimonials__arrows-{{ ai_gen_id }} {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .ai-doctor-testimonials__arrow-{{ ai_gen_id }} {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: {{ block.settings.arrow_background }};
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.3s ease, background-color 0.3s ease;
+    }
+
+    .ai-doctor-testimonials__arrow-{{ ai_gen_id }}:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .ai-doctor-testimonials__arrow-{{ ai_gen_id }}:not(:disabled):hover {
+      background-color: {{ block.settings.arrow_hover_background }};
+    }
+
+    .ai-doctor-testimonials__arrow-icon-{{ ai_gen_id }} {
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+    }
+
+    .ai-doctor-testimonials__arrow-icon-{{ ai_gen_id }}--left {
+      border-right: 12px solid {{ block.settings.arrow_color }};
+    }
+
+    .ai-doctor-testimonials__arrow-icon-{{ ai_gen_id }}--right {
+      border-left: 12px solid {{ block.settings.arrow_color }};
+    }
+  }
+{% endstyle %}
+
+<doctor-testimonials-{{ ai_gen_id }} class="ai-doctor-testimonials-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-doctor-testimonials__container-{{ ai_gen_id }}">
+    {% if block.settings.section_title != blank %}
+      <h2 class="ai-doctor-testimonials__title-{{ ai_gen_id }}">{{ block.settings.section_title }}</h2>
+    {% endif %}
+
+    <div class="ai-doctor-testimonials__wrapper-{{ ai_gen_id }}">
+      <div class="ai-doctor-testimonials__grid-{{ ai_gen_id }}" data-scroll-container>
+        {% for i in (1..6) %}
+          {% liquid
+            assign doctor_name_key = 'doctor_' | append: i | append: '_name'
+            assign thumbnail_key = 'doctor_' | append: i | append: '_thumbnail'
+            assign video_url_key = 'doctor_' | append: i | append: '_video_url'
+            assign quote_key = 'doctor_' | append: i | append: '_quote'
+            assign logo_key = 'doctor_' | append: i | append: '_logo'
+
+            assign doctor_name = block.settings[doctor_name_key]
+            assign thumbnail = block.settings[thumbnail_key]
+            assign video_url = block.settings[video_url_key]
+            assign quote = block.settings[quote_key]
+            assign logo = block.settings[logo_key]
+          %}
+
+          {% if doctor_name != blank or thumbnail != blank or video_url != blank or quote != blank %}
+            <div class="ai-doctor-testimonials__card-{{ ai_gen_id }}">
+              <div class="ai-doctor-testimonials__video-wrapper-{{ ai_gen_id }}" data-video-trigger data-video-url="{{ video_url }}">
+                {% if thumbnail %}
+                  <img
+                    src="{{ thumbnail | image_url: width: 600 }}"
+                    alt="{{ doctor_name | escape }}"
+                    class="ai-doctor-testimonials__thumbnail-{{ ai_gen_id }}"
+                    loading="lazy"
+                    width="600"
+                    height="338"
+                  >
+                {% else %}
+                  <div class="ai-doctor-testimonials__placeholder-{{ ai_gen_id }}">
+                    {{ 'image' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+
+                <div class="ai-doctor-testimonials__play-button-{{ ai_gen_id }}">
+                  <div class="ai-doctor-testimonials__play-icon-{{ ai_gen_id }}"></div>
+                </div>
+
+                {% if logo %}
+                  <div class="ai-doctor-testimonials__overlay-{{ ai_gen_id }}">
+                    <img
+                      src="{{ logo | image_url: width: 48 }}"
+                      alt="Logo"
+                      class="ai-doctor-testimonials__logo-{{ ai_gen_id }}"
+                      loading="lazy"
+                      width="24"
+                      height="24"
+                    >
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="ai-doctor-testimonials__content-{{ ai_gen_id }}">
+                {% if doctor_name != blank %}
+                  <h3 class="ai-doctor-testimonials__name-{{ ai_gen_id }}">{{ doctor_name }}</h3>
+                {% endif %}
+                
+                {% if quote != blank %}
+                  <p class="ai-doctor-testimonials__quote-{{ ai_gen_id }}">{{ quote }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="ai-doctor-testimonials__arrows-{{ ai_gen_id }}">
+        <button class="ai-doctor-testimonials__arrow-{{ ai_gen_id }}" data-arrow-prev aria-label="Previous testimonial">
+          <div class="ai-doctor-testimonials__arrow-icon-{{ ai_gen_id }} ai-doctor-testimonials__arrow-icon-{{ ai_gen_id }}--left"></div>
+        </button>
+        <button class="ai-doctor-testimonials__arrow-{{ ai_gen_id }}" data-arrow-next aria-label="Next testimonial">
+          <div class="ai-doctor-testimonials__arrow-icon-{{ ai_gen_id }} ai-doctor-testimonials__arrow-icon-{{ ai_gen_id }}--right"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-doctor-testimonials__modal-{{ ai_gen_id }}" data-modal>
+    <div class="ai-doctor-testimonials__modal-content-{{ ai_gen_id }}">
+      <button class="ai-doctor-testimonials__modal-close-{{ ai_gen_id }}" data-modal-close aria-label="Close video">&times;</button>
+      <div class="ai-doctor-testimonials__modal-video-{{ ai_gen_id }}" data-modal-video></div>
+    </div>
+  </div>
+</doctor-testimonials-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class DoctorTestimonials{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.scrollContainer = this.querySelector('[data-scroll-container]');
+        this.modal = this.querySelector('[data-modal]');
+        this.modalVideo = this.querySelector('[data-modal-video]');
+        this.modalClose = this.querySelector('[data-modal-close]');
+        this.videoTriggers = this.querySelectorAll('[data-video-trigger]');
+        this.arrowPrev = this.querySelector('[data-arrow-prev]');
+        this.arrowNext = this.querySelector('[data-arrow-next]');
+        this.currentVideoElement = null;
+      }
+
+      connectedCallback() {
+        this.setupVideoTriggers();
+        this.setupModal();
+        this.setupScrollArrows();
+      }
+
+      setupVideoTriggers() {
+        this.videoTriggers.forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const videoUrl = trigger.getAttribute('data-video-url');
+            if (videoUrl) {
+              this.openModal(videoUrl);
+            }
+          });
+        });
+      }
+
+      setupModal() {
+        this.modalClose.addEventListener('click', () => {
+          this.closeModal();
+        });
+
+        this.modal.addEventListener('click', (e) => {
+          if (e.target === this.modal) {
+            this.closeModal();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && this.modal.classList.contains('active')) {
+            this.closeModal();
+          }
+        });
+      }
+
+      openModal(videoUrl) {
+        this.modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        const videoId = this.extractVideoId(videoUrl);
+        if (videoId) {
+          const iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
+          iframe.setAttribute('frameborder', '0');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.className = 'ai-doctor-testimonials__modal-video-{{ ai_gen_id }}';
+          this.modalVideo.innerHTML = '';
+          this.modalVideo.appendChild(iframe);
+          this.currentVideoElement = iframe;
+        } else if (videoUrl.includes('vimeo.com')) {
+          const vimeoId = this.extractVimeoId(videoUrl);
+          if (vimeoId) {
+            const iframe = document.createElement('iframe');
+            iframe.src = 'https://player.vimeo.com/video/' + vimeoId + '?autoplay=1';
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.className = 'ai-doctor-testimonials__modal-video-{{ ai_gen_id }}';
+            this.modalVideo.innerHTML = '';
+            this.modalVideo.appendChild(iframe);
+            this.currentVideoElement = iframe;
+          }
+        } else {
+          const video = document.createElement('video');
+          video.src = videoUrl;
+          video.controls = true;
+          video.autoplay = true;
+          video.className = 'ai-doctor-testimonials__modal-video-{{ ai_gen_id }}';
+          this.modalVideo.innerHTML = '';
+          this.modalVideo.appendChild(video);
+          this.currentVideoElement = video;
+        }
+      }
+
+      closeModal() {
+        this.modal.classList.remove('active');
+        document.body.style.overflow = '';
+        this.modalVideo.innerHTML = '';
+        this.currentVideoElement = null;
+      }
+
+      extractVideoId(url) {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+      }
+
+      extractVimeoId(url) {
+        const regExp = /vimeo.com\/(\d+)/;
+        const match = url.match(regExp);
+        return match ? match[1] : null;
+      }
+
+      setupScrollArrows() {
+        if (!this.arrowPrev || !this.arrowNext || !this.scrollContainer) return;
+
+        this.updateArrowStates();
+
+        this.scrollContainer.addEventListener('scroll', () => {
+          this.updateArrowStates();
+        });
+
+        this.arrowPrev.addEventListener('click', () => {
+          const cardWidth = this.scrollContainer.querySelector('.ai-doctor-testimonials__card-{{ ai_gen_id }}').offsetWidth;
+          this.scrollContainer.scrollBy({
+            left: -(cardWidth + 20),
+            behavior: 'smooth'
+          });
+        });
+
+        this.arrowNext.addEventListener('click', () => {
+          const cardWidth = this.scrollContainer.querySelector('.ai-doctor-testimonials__card-{{ ai_gen_id }}').offsetWidth;
+          this.scrollContainer.scrollBy({
+            left: cardWidth + 20,
+            behavior: 'smooth'
+          });
+        });
+      }
+
+      updateArrowStates() {
+        if (!this.arrowPrev || !this.arrowNext || !this.scrollContainer) return;
+
+        const scrollLeft = this.scrollContainer.scrollLeft;
+        const maxScroll = this.scrollContainer.scrollWidth - this.scrollContainer.clientWidth;
+
+        this.arrowPrev.disabled = scrollLeft <= 0;
+        this.arrowNext.disabled = scrollLeft >= maxScroll - 1;
+      }
+    }
+
+    customElements.define('doctor-testimonials-{{ ai_gen_id }}', DoctorTestimonials{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Doctor testimonials",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Doctor Testimonials"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "play_button_color",
+      "label": "Play button color",
+      "default": "#0177b1"
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Name color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "name_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Name size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "quote_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Quote size",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Mobile arrows"
+    },
+    {
+      "type": "color",
+      "id": "arrow_background",
+      "label": "Arrow background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "arrow_hover_background",
+      "label": "Arrow hover background",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Doctor 1"
+    },
+    {
+      "type": "text",
+      "id": "doctor_1_name",
+      "label": "Name",
+      "default": "Dr. Smith"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_1_thumbnail",
+      "label": "Thumbnail"
+    },
+    {
+      "type": "url",
+      "id": "doctor_1_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "textarea",
+      "id": "doctor_1_quote",
+      "label": "Quote",
+      "default": "This product has made a significant difference in my patients' lives."
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_1_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Doctor 2"
+    },
+    {
+      "type": "text",
+      "id": "doctor_2_name",
+      "label": "Name",
+      "default": "Dr. Johnson"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_2_thumbnail",
+      "label": "Thumbnail"
+    },
+    {
+      "type": "url",
+      "id": "doctor_2_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "textarea",
+      "id": "doctor_2_quote",
+      "label": "Quote",
+      "default": "I recommend this to all my patients seeking relief."
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_2_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Doctor 3"
+    },
+    {
+      "type": "text",
+      "id": "doctor_3_name",
+      "label": "Name",
+      "default": "Dr. Williams"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_3_thumbnail",
+      "label": "Thumbnail"
+    },
+    {
+      "type": "url",
+      "id": "doctor_3_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "textarea",
+      "id": "doctor_3_quote",
+      "label": "Quote",
+      "default": "The results speak for themselves. Highly effective."
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_3_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Doctor 4"
+    },
+    {
+      "type": "text",
+      "id": "doctor_4_name",
+      "label": "Name"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_4_thumbnail",
+      "label": "Thumbnail"
+    },
+    {
+      "type": "url",
+      "id": "doctor_4_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "textarea",
+      "id": "doctor_4_quote",
+      "label": "Quote"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_4_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Doctor 5"
+    },
+    {
+      "type": "text",
+      "id": "doctor_5_name",
+      "label": "Name"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_5_thumbnail",
+      "label": "Thumbnail"
+    },
+    {
+      "type": "url",
+      "id": "doctor_5_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "textarea",
+      "id": "doctor_5_quote",
+      "label": "Quote"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_5_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Doctor 6"
+    },
+    {
+      "type": "text",
+      "id": "doctor_6_name",
+      "label": "Name"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_6_thumbnail",
+      "label": "Thumbnail"
+    },
+    {
+      "type": "url",
+      "id": "doctor_6_video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "textarea",
+      "id": "doctor_6_quote",
+      "label": "Quote"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_6_logo",
+      "label": "Logo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Doctor testimonials"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+<div id="custom-html-section">  
+
+{{ 'bundle4.scss' | asset_url | stylesheet_tag }}
+
+{% assign thecollection = section.settings.collection.products %}
+
+
+{% render 'choose-package-landing-athlete', thecollection: thecollection %}
+
+
+  </div>
+   
+  {% schema %}
+    {
+      "name": "Landing Products Grid",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ],
+      "presets": [
+        {
+          "name": "Landing Products Grid",
+          "category": "Text",
+          "settings": {
+   
+          }
+        }
+      ]
+    }
+  {% endschema %}

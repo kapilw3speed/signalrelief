@@ -1,0 +1,100 @@
+
+ {%- assign w3_script_type = '' -%}
+  {%- assign w3_css_type = '' -%}
+  {%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {%- assign w3_script_type = ' type="lazyJs"' -%}
+      {%- assign w3_css_type = ' data-' -%}
+  {%- endunless -%}
+
+<script {{ w3_script_type }} src='/apps/wlm/js/wlm-1.1.js'></script>
+{% assign wlmEnabled = true %}
+{% assign wlmLockON = false %}
+{% assign wlmRedirectURL = '' %} 
+{% assign wlmPnfHead = '' %} 
+{% assign wlmPnfMsg = '' %}
+{% assign wlmPwdForm = false %}
+{% assign wlmPwdMsg = '' %}
+{% assign wlmSuperPage = false %}
+
+{% if template == 'customers/login' or template == 'customers/activate_account' or template == 'customers/reset_password' or canonical_url contains 'challenge' %}
+
+{% unless canonical_url contains '/products/' or canonical_url contains '/collection/' or canonical_url contains '/collections/' or canonical_url contains '/search' %} {% assign wlmSuperPage = true %}
+ {% endunless %}{% endif %}
+
+{% capture wlm_check %}{% include 'super_page_access' %}{% endcapture %}{% unless wlm_check contains 'Liquid error' %}{% include 'super_page_access' %}{% endunless %}
+{% if wlmEnabled %}
+<style type="text/css">.wlm-message-pnf{text-align:center}#wlm-pwd-form{padding:30px 0;text-align:center}#wlm-wrapper{display:inline-block}#wlm-pwd-error{display:none;color:#FB8077;text-align:left;margin-top:10px;font-size:1.3rem}#wlm-pwd-error.wlm-error{border:1px solid #FB8077}#wlm-pwd-form-button{display:inline-block !important;height:auto !important;padding:8px 15px !important;background:black;border-radius:0 !important;color:#fff !important;text-decoration:none !important;vertical-align:top}.wlm-instantclick-fix,.wlm-item-selector{position:absolute;z-index:-999;display:none;height:0;width:0;font-size:0;line-height:0}#wlm-pwd-msg{margin-bottom:20px;text-align:left}#wlm-pwd-msg>p{margin-top:0;margin-bottom:0}.wlm-form-holder{display:flex}#wlm-pwd{border-color:black;border-width:1px;border-right:0;padding:0 10px}#wlm-pwd:focus-visible{outline:0}</style>
+
+{% assign wlmLockedTags301879 = false %}
+{% assign wlmLockedTags301878 = false %}
+{% for tag in customer.tags %}
+{% if tag == 'Medical' %}{% assign wlmLockedTags301879 = true %}{% endif %}
+{% if tag == 'medical-ws' %}{% assign wlmLockedTags301878 = true %}{% endif %}
+{% endfor %}
+
+{% unless wlmLockON or wlmSuperPage or template == 'customers/register' %}
+{% assign wlmLockedContent = false %}
+{% if template contains "collection" or template contains "product" %}
+{% if product.collections %}
+{% for c in product.collections %}
+{% if c.id == 191536464005 or c.id == 191558090885 or c.id == 191559139461 or c.id == 191720226949 or c.id == 191558123653 or c.id == 191559172229 or c.id == 191720259717 or c.id == 191558156421 or c.id == 191559204997 or c.id == 191720292485 or c.id == 271197274245 or c.id == 194476900485 or c.id == 261969444997 or c.id == 194385903749 or c.id == 194386002053 or c.id == 194386067589 or c.id == 194386264197 or c.id == 269530890373 or c.id == 261924683909 or c.id == 193443922053 or c.id == 261899714693 or c.id == 193591148677 or c.id == 193602388101 or c.id == 268589531269 or c.id == 261852070021 or c.id == 192290062469 or c.id == 263040761989 or c.id == 268316573829 or c.id == 180227670149 or c.id == 262810042501 or c.id == 273081794693 or c.id == 191537807493 or c.id == 190163779717 or c.id == 261925306501 or c.id == 269565264005 or c.id == 264066957445 or c.id == 267949342853 %} 
+{% assign wlmLockedContent = true %}{% break %}
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% if template contains 'collection' or template contains 'product' %}
+{% if collection %}
+{% if   collection.handle == 'adhesives' or  collection.handle == 'b1' or  collection.handle == 'b1special' or  collection.handle == 'b1white' or  collection.handle == 'b3' or  collection.handle == 'b3special' or  collection.handle == 'b3white' or  collection.handle == 'b5' or  collection.handle == 'b5special' or  collection.handle == 'b5white' or  collection.handle == 'billick' or  collection.handle == 'bundleadhesives' or  collection.handle == '35blowout' or  collection.handle == 'bundle45' or  collection.handle == 'bundle45_3pack' or  collection.handle == 'bundle45_5pack' or  collection.handle == 'bundle45_white' or  collection.handle == 'call-center-collection' or  collection.handle == 'ditchdiscomfort' or  collection.handle == 'main-site-collection' or  collection.handle == 'flukemaster' or  collection.handle == 'frequently-bought' or  collection.handle == 'frequently-bought-4-5' or  collection.handle == 'infomercial-2023' or  collection.handle == 'ptlnetwork' or  collection.handle == 'mainsellers' or  collection.handle == 'black-friday-vip' or  collection.handle == 'patches' or  collection.handle == 'frontpage' or  collection.handle == 'signal-homepage' or  collection.handle == 'single-patch' or  collection.handle == 'special' or  collection.handle == 'landingproducts' or  collection.handle == 'truthcancer' or  collection.handle == 'trysignal' or  collection.handle == 'wholesale-products' or  collection.handle == 'all' %}
+{% assign wlmLockedContent = true %}
+{% endif %}
+{% endif %}
+{% endif %}
+{% if wlmLockedContent %}
+{% if customer %}
+{% if wlmLockedTags301878 or wlmLockedTags301879 %}{% assign wlmLockON = true %}{% else %}{% assign wlmLockON = false %}{% endif %}
+{% if wlmLockON %}
+{% capture wlmPnfHead %}Page not found{% endcapture %}
+{% capture wlmPnfMsg %}<p>Sorry, we couldn't find this page.</p>{% endcapture %}
+{% capture wlmRedirectURL %}/account/login{% endcapture %}
+{% endif %}
+{% endif %}
+{% endif %}
+{% endunless %}
+
+
+{% unless wlmLockON or wlmSuperPage or template == 'customers/register' %}
+{% assign wlmLockedContent = false %}
+{% if template contains "product" and product %} {% if product.id == 7032051695749 or product.id == 7003764424837 or product.id == 6622718722181 or product.id == 7086907228293 or product.id == 4976141697157 or product.id == 6808639963269 or product.id == 6808639996037 or product.id == 6627145318533 or product.id == 4843023728773 or product.id == 5157953601669 or product.id == 4998142623877 or product.id == 5158047252613 or product.id == 5158050496645 or product.id == 5161842507909 or product.id == 6756544708741 %} {% assign wlmLockedContent = true %}{% endif %}{% endif %}{% if wlmLockedContent %}
+{% if customer %}
+{% assign wlmLockedContent = true %}
+{% if wlmLockedContent %}
+{% assign wlmLockON = true %}
+{% capture wlmPnfHead %}Page not found{% endcapture %}
+{% capture wlmPnfMsg %}<p>Sorry, we couldn't find this page.</p>{% endcapture %}
+{% capture wlmRedirectURL %}/account/login{% endcapture %}
+{% endif %}
+{% endif %}
+{% endif %}
+{% endunless %}
+
+
+{% endif %}
+
+{% capture wlm_check_hide %}{% include 'wlm-hideByLink' %}{% endcapture %}{% unless wlm_check_hide contains 'Liquid error' %}{% include 'wlm-hideByLink' %}{% endunless %}
+
+{% if wlmLockON %}<meta name='robots' content='NOINDEX,NOFOLLOW,NOARCHIVE,NOSNIPPET,NOODP,NOYDIR' />{% endif %}
+<script {{ w3_script_type }}>
+{% if wlmLockON %}
+wlm.navigate('{{ wlmRedirectURL}}');
+{% else %}
+wlm.navigateByLocation();
+{% endif %}
+wlm.jq(document).ready(function(){
+wlm.removeLinks();
+});
+</script>
+{% capture wlm_hide_price_check %}{% include "wlm-hide-price" %}{% endcapture %}
+{% unless wlm_hide_price_check contains 'Liquid error' %}
+{% include "wlm-hide-price" %}
+{% endunless %}

@@ -1,0 +1,76 @@
+<head>
+  <script src="{{ 'bundles.js' | asset_url }}"></script>
+  <link href="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.js"></script>
+  <script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+</head>
+
+<link rel="stylesheet" type="text/css" href="{{ 'bundles.scss' | asset_url }}">
+
+
+<div #primaryHeader id="primary-header">
+	<nav class="mobile-menu">
+		<div class="mobile-hamburger" (click)="toggleMobile()" [ngClass]="{'menu-open':displayMobileMenu}"><span>Toggle Menu</span></div>
+
+		<div class="mobile-menu-items"  >
+			<ul>
+				<li><a href="/how-it-works">How It Works</a></li>
+				<li><a href="/testimonials">Testimonials</a></li>
+				<li><a href="https://signalrelief.myshopify.com/pages/bundle-4">Shop</a></li>
+				<li><a href="/faq">FAQs</a></li>
+				<li><a href="/support">How To Use</a></li>
+				<li><a href="/account">Account</a></li>
+			</ul>
+		</div>
+		<div class="logo" >
+			<a href="/">
+				<img src="https://s3.amazonaws.com/DealioClients/Caliber/signal-relief-logo-blue.png" class="full-logo">
+				<img src="https://thedealiomarketing.com/wp-content/uploads/sites/2/2020/09/signal-relief-logo-icon.png" class="min-logo">
+			</a>
+		</div>
+		<a href="https://signalrelief.myshopify.com/pages/bundle-4" class="cta-button">Buy Now</a>
+
+	</nav>
+
+	<nav class="desktop-menu">
+		<ul class="top-left">
+			<li><a href="/how-it-works">How It Works</a></li>
+			<li><a href="/testimonials">Testimonials</a></li>
+			<li><a href="https://signalrelief.myshopify.com/pages/bundle-4">Shop</a></li>
+		</ul>
+
+		<div class="logo" >
+			<a href="/" >
+				<img src="https://s3.amazonaws.com/DealioClients/Caliber/signal-relief-logo-blue.png" class="full-logo">
+				<img src="https://thedealiomarketing.com/wp-content/uploads/sites/2/2020/09/signal-relief-logo-icon.png" class="min-logo">
+			</a>
+		</div>
+
+		<ul class="top-right">
+			<li><a href="/faq">FAQs</a></li>
+			<li><a href="/support">How To Use</a></li>
+			<li><a href="/account">Account</a></li>
+		</ul>
+
+		<a class="cta-button" href="https://signalrelief.myshopify.com/pages/bundle-4">Buy Now</a>
+	</nav>
+</div>
+
+
+<div class="newBundleGrid">
+      
+    
+        {% for product in collections.mainsellers.products %}
+        <div class="newBundleItemDiv">
+          	<div class="newBundleTitleItem" href="{{ product.url | within: collection }}">{{ product.title }}</div>
+              {% for image in product.images %}
+                      <img class="newPatchImg" src="{{ image.src | product_img_url: 'medium' }}">
+              {% endfor %}
+          <div class="newBundleDesc" href="{{ product.url | within: collection }}">{{ product.description }}</div>
+          
+          <button class="blueOrderBtnNew" id="testpone" onclick="groupOne()">ORDER NOW</button>
+          </div>
+          {% endfor %}
+        
+</div>
+

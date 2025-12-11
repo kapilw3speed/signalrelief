@@ -1,0 +1,86 @@
+{% comment %}
+  Section: Brand Bar
+  Location: Include in theme.liquid
+{% endcomment %}
+
+<div class="brand-bar-wrapper">
+  <nav class="brand-bar-nav page-width">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.brand_url }}"
+         class="brand-bar-link {% if request.host == block.settings.brand_domain %}active-brand{% endif %}"
+         {{ block.shopify_attributes }}>
+
+        {%- if block.settings.brand_logo != blank -%}
+          <img src="{{ block.settings.brand_logo | image_url: height: 50 }}"
+               alt="{{ block.settings.brand_name | escape }}"
+               class="brand-bar-logo"
+               height="25"
+               width="{{ block.settings.brand_logo.width | times: 25 | divided_by: block.settings.brand_logo.height | round }}"
+               loading="lazy">
+        {%- else -%}
+          {{ block.settings.brand_name }}
+        {%- endif -%}
+
+      </a>
+    {% endfor %}
+  </nav>
+</div>
+
+{%- liquid
+  capture css
+    echo '.brand-bar-wrapper { background: #000; color: #fff; padding: 10px 0; }'
+    echo '.brand-bar-nav { display: flex; justify-content: flex-start; align-items: center; gap: 20px;  }'
+    echo '.brand-bar-link { color: #ccc; text-decoration: none; font-size: 14px; opacity: 0.7; transition: opacity 0.2s ease; }'
+    echo '.brand-bar-link:hover { opacity: 1.0; }'
+    echo '.brand-bar-link.active-brand { color: #fff; font-weight: bold; opacity: 1.0; }'
+    echo '.brand-bar-logo { max-height: 25px; width: auto; display: block; }'
+  endcapture
+  
+  echo '<style>'
+  echo css | strip_newlines | remove: '  '
+  echo '</style>'
+-%}
+
+{% schema %}
+{
+  "name": "Brand Bar",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "brand_logo",
+          "label": "Brand Logo",
+          "info": "Optional. Replaces the Brand Name. Recommended height: 25px."
+        },
+        {
+          "type": "text",
+          "id": "brand_name",
+          "label": "Brand Name",
+          "default": "Brand",
+          "info": "Used as fallback text if no logo is selected."
+        },
+        {
+          "type": "url",
+          "id": "brand_url",
+          "label": "Brand URL"
+        },
+        {
+          "type": "text",
+          "id": "brand_domain",
+          "label": "Brand Domain",
+          "info": "Ex: meetjovi.com (Do not include https://)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Bar"
+    }
+  ]
+}
+{% endschema %}

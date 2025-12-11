@@ -1,0 +1,318 @@
+{% layout 'landers' %}
+<!-- Page is a copy of Bundle 4 and is used to show the tracking pixel that we are given -->
+
+<head>
+  <link href="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.js"></script>
+  <script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0097/9137.js" async="async"></script>
+  <script type="application/javascript">(function(w,d,t,r,u){w[u]=w[u]||[];w[u].push({'projectId':'10000','properties':{'pixelId':'10118114'}});var s=d.createElement(t);s.src=r;s.async=true;s.onload=s.onreadystatechange=function(){var y,rs=this.readyState,c=w[u];if(rs&&rs!="complete"&&rs!="loaded"){return}try{y=YAHOO.ywa.I13N.fireBeacon;w[u]=[];w[u].push=function(p){y([p])};y(c)}catch(e){}};var scr=d.getElementsByTagName(t)[0],par=scr.parentNode;par.insertBefore(s,scr)})(window,document,"script","https://s.yimg.com/wi/ytc.js","dotq");</script>
+  <title>{{ page_title }}</title>
+
+  <!-- Typekit Import Link -->
+  <link rel="stylesheet" href="https://use.typekit.net/kar5jif.css">
+
+  {{ 'nov-2020.scss.css' | asset_url | stylesheet_tag }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
+  {% comment %} {{ 'signalscripts.js' | asset_url | script_tag }} {% endcomment %}
+
+  <style>
+  h1, h2, h3, h4, h5, h6, .bundleTitleFour, .getYoursHeaderNew, .newBundlePriceDiv, .bundleFaqText {
+    line-height: 1.4em;
+    display: block;
+  }
+  :root {
+    --branding-color: #d23629;
+  }
+  html {
+    font-size: 100%;
+    
+  }
+  * {
+    font-family:  muli, sans-serif !important;
+  }
+  .lp-page-branding {
+    background-image:url('https://cdn.shopify.com/s/files/1/0366/3629/5301/files/signal-relief-patch-on-table_b1d99bb0-2d83-4657-a6df-e25ed502c8b2.jpg');
+    background-size: cover;
+    background-position: 50% 90%;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .show-discount, .greenBuyBtn {
+    background: var(--branding-color) !important;
+    border-bottom-color: var(--branding-color);
+    border-top-color: var(--branding-color);
+  }
+  .copyrightBundle {
+    background: rgba(0,0,0,.9) !important;
+  }
+  .dark-header ul img {
+    filter: none;
+    max-height: 250px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    {% comment %} filter: invert(1) brightness(100) ; {% endcomment %}
+  }
+  .dark-header {
+    border: none;
+    max-height: 100px;
+    margin-top: 2em;
+    background: white;
+    color: black;
+    width: 100%;
+  }
+  .dark-header li {
+    position: relative;
+  }
+  .price {
+    
+  }
+  .price-callout {
+    
+    line-height: 2em;
+    overflow:visible;
+    align-items: flex-start;
+  }
+  .price {
+    font-size: 2.5rem;
+    
+    overflow:visible;
+  }
+  .newFaqBundle {
+    background-color: #0f759f !important;
+    border-bottom: 2px solid white;
+  }
+  </style>
+
+  
+</head>
+
+<link rel="stylesheet" type="text/css" href="{{ 'bundle4.scss' | asset_url }}">
+<!--   <script type="application/javascript">(function(w,d,t,r,u){w[u]=w[u]||[];w[u].push({'projectId':'10000','properties':{'pixelId':'10118114'}});var s=d.createElement(t);s.src=r;s.async=true;s.onload=s.onreadystatechange=function(){var y,rs=this.readyState,c=w[u];if(rs&&rs!="complete"&&rs!="loaded"){return}try{y=YAHOO.ywa.I13N.fireBeacon;w[u]=[];w[u].push=function(p){y([p])};y(c)}catch(e){}};var scr=d.getElementsByTagName(t)[0],par=scr.parentNode;par.insertBefore(s,scr)})(window,document,"script","https://s.yimg.com/wi/ytc.js","dotq");</script> -->
+
+<div id="snackbar">
+  <img class="snackImg" src="{{ 'aqua-1-3.png' | asset_url }}" alt="patch"/>
+  <div class="snackText">Someone from <span id="cityId"></span>, just purchased Signal Relief.</div>
+</div>
+
+
+
+
+
+<div class="darkBorder">
+  <div class="newGrid">
+    <div id="discount-message"></div>
+
+    <script type="text/javascript">
+      var codeCookieValue;
+      var getCookie = function(name) {
+        var value = "; " + document.cookie;
+        var parts = value.split('; '+name+'=');
+        if (parts.length == 2) return parts.pop().split(";").shift();
+      };
+      codeCookieValue = getCookie('discount_code');
+      if(!codeCookieValue){
+        console.log("No Discount Code");
+      }
+      if(codeCookieValue){
+        console.log("Discount Code - " + codeCookieValue);
+        document.getElementById("discount-message").innerHTML="<div class='show-discount'>Your <span>10%</span> <em> discount will be automatically applied at checkout</em></div>";
+      }
+      </script>
+
+
+    <div class="lp-page-branding" style="">
+
+      <div class="dark-header">
+      <ul>
+        <li class="hide-mobile">(833) 572-0403 | info@signalrelief.com</li>
+        <li><img src="https://www.flukemaster.com/wp-content/uploads/2019/07/logo-flukemaster.png" style="max-width: 200px; margin: 0 auto; padding: 20px;"></li>  
+        <li class="hide-mobile"><strong>FREE SHIPPING</strong> on all orders</li>
+      </ul>
+      </div> 
+      <div class="bundleTitleFour" style="text-align: center; color: white; text-shadow: 0 2px 10px rgba(0,0,0,.5); margin-top: 2em;">[quote]</div>
+    </div>
+    
+    <img class="blueLogoSmall" style="padding-top: 0; max-width: 250px; margin: 1em auto; filter: brightness(0);" src="{{ 'logoBlue.svg' | asset_url }}" alt="logo"/></li>
+    <div class="" style="text-align: center; padding-left: 20px; padding-right: 20px;">
+      
+      {% comment %} <div class="subFour" style="padding-left: 20px; padding-right: 20px;">She’s always been there to help you. Now it’s time to return the favor. Treat mom to the Signal Patch: reusable relief for daily discomfort.</div> {% endcomment %}
+      {% comment %} <div class="subFour" >Reclaim your well-being with Signal Relief: drug-free relief everybody deserves!</div>  {% endcomment %}
+      {% comment %} <div class="greenBuyBtn hidedesktop" onclick="scrollPatches()" style="margin-bottom: 2em;"><strong>Get Signal Now!</strong></div> {% endcomment %}
+    </div>
+
+    
+
+    <div class="videoGrid">
+      <div class="containerC">
+        <div>
+          <div id="carousel" class="carousel slide">
+            <div class="carousel-inner">
+              {% comment %} <div class="item active">
+                <!--               <video id="gifVide" class="bundleVideo">
+                    <source src="https://youtu.be/0brNJDZrjcg" type="video/mp4">
+                    Your browser does not support the video tag.
+                    </video> -->  
+                <video id="gifClick" onclick="gifClick()" muted loop autoplay style="width: 100%; cursor: pointer;">
+                  <source src="https://cdn.shopify.com/s/files/1/0366/3629/5301/files/jim-baker-ptl-loop.mp4?v=1624569159"> 
+                </video>
+              
+                <iframe id="gifVideo" class="bundleVideo" src="https://www.youtube.com/embed/9OSP-zF3MA4"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div> {% endcomment %}
+              <div class="item active">
+                <img src="{{ 'blueAndWhitePatch.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'ci1.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'ci2.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'ci3.jpg' | asset_url }}" alt=""/>
+              </div>
+              {% comment %} <div class="item">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/qRWxGvdWSE0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div> {% endcomment %}
+              <div class="item">
+                <img src="{{ 'SignalStillsProofs-141.jpg' | asset_url }}" alt=""/>
+              </div>
+              <div class="item">
+                <img src="{{ 'SignalStillsProofs-52.jpg' | asset_url }}" alt=""/>
+              </div>
+            </div>
+          </div> 
+          <div class="clearfix">
+            <div id="thumbcarousel" class="carousel slide" data-interval="false">
+              <div class="carousel-inner">
+                <div class="item active thumbGrid">
+                  <div data-target="#carousel" data-slide-to="0" class="thumb gridImg"><img src="{{ 'manPlay.png' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="1" class="thumb gridImg"><img src="{{ 'blueAndWhitePatch.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="2" class="thumb gridImg"><img src="{{ 'ci1.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="3" class="thumb gridImg"><img src="{{ 'ci2.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="4" class="thumb gridImg"><img src="{{ 'ci3.jpg' | asset_url }}" alt=""/></div>
+                  {% comment %} <div data-target="#carousel" data-slide-to="5" class="thumb gridImg"><img src="{{ 'patchPlay.png' | asset_url }}" alt=""/></div> {% endcomment %}
+                  <div data-target="#carousel" data-slide-to="6" class="thumb gridImg"><img src="{{ 'SignalStillsProofs-141.jpg' | asset_url }}" alt=""/></div>
+                  <div data-target="#carousel" data-slide-to="7" class="thumb gridImg"><img src="{{ 'SignalStillsProofs-52.jpg' | asset_url }}" alt=""/></div>
+                </div>
+              </div>
+              {% comment %} <a class="left carousel-control" href="#thumbcarousel" role="button" data-slide="prev">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+              </a>
+              <a class="right carousel-control" href="#thumbcarousel" role="button" data-slide="next">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+              </a> {% endcomment %}
+            </div>
+          </div>
+        </div>
+
+        {% comment %} <div class="greenBuyBtnMobile m2 orange-button" onclick="scrollMobile()"><strong>Buy Signal Now!</strong></div> {% endcomment %}
+        <div class="bulletTextSecSmall">
+<!--           <div class="blueSubTitleNew">Pain ruins your life, so get rid of it.</div> -->
+          <div class="webSubTitleNew">
+          <p><strong>Try the Signal Patch risk-free with our 120-day money back guarantee!</strong></p>
+            <p>Gone are the days of wasting money on single-use remedies, prescription drugs, or over-the-counter medications. Signal Relief offers lasting relief with a one-time purchase so you can get moving again.</p>
+            <p>Living with discomfort impacts more than what we can do – it also has the power to affect how we interact with the world around us. Along with decreased physical ability, individuals dealing with ongoing discomfort can often suffer from lack of sleep, increased stress, and lower overall quality of life.</p>
+          </div>
+          <div class="blueSubTitleNew">
+            GET YOURS TODAY RISK FREE! – 120 Day Money Back Guarantee
+          </div>
+        </div>
+
+        {% comment %} <div class="hammondDiv">
+          <img class="hammondPic" src="{{ 'mikeOutdoors_1.png' | asset_url }}" alt=""/>
+          <div class="hammondText">
+          <div class="founderText">Mike Hammond, Founder</div>
+            “If Signal does not effectively relieve your pain, send it back and we will refund every penny that you spent on it, no questions asked.”
+          </div>
+          <img class="dayAsset" src="{{ '30dayAsset.svg' | asset_url }}" alt="30" style="width: 50%; max-width: 200px; padding: 10px;"/>
+          
+        </div> {% endcomment %}
+      </div>
+
+      <div class="bulletTextSec">
+      <br />
+      <div class="price-callout">Independence Day Special 25% off<br />
+          <span class="price"><del style="opacity: .6;">$169</del> <strong>$126.75</strong></span>
+          </p>
+        </div>
+        <p style="font-size: 1.2rem;
+margin-top: 1em;">Think you’ve tried everything? Think again.<br />
+Discover drug-free relief everybody deserves!</p>
+        {% comment %} <div class="greenBuyBtnMobile orange-button"  onclick="scrollMobile()" style="margin-bottom: 2em;"><strong>Get Signal Now!</strong></div> {% endcomment %}
+        <div class="greenBuyBtn " onclick="scrollPatches()" style=""><strong>Get Signal Now!</strong></div>
+
+
+        <div class="textOnLarge">
+<!--           <div class="blueSubTitleNew">Pain ruins your life, so get rid of it.</div> -->
+          <div class="blueSubTitleNew">
+            Get back to life without limitations.
+          </div>
+          <div class="webSubTitleNew">
+            Gone are the days of wasting money on single-use remedies, prescription drugs, or over-the-counter medications. Signal Relief offers lasting relief with a one-time purchase.
+          </div>
+          <div class="webSubTitleNew">
+          Living with discomfort impacts more than what we can do – it also has the power to affect how we interact with the world around us. Along with decreased physical ability, individuals dealing with ongoing discomfort can often suffer from lack of sleep, increased stress, and lower overall quality of life.
+          </div>
+          
+        </div>
+        <style>
+          .check-icon {
+            width: 24px;
+          }
+        </style>
+        <ul style="list-style: none; padding-left: 0; padding-bottom: 2em;">
+          <li>
+          {% comment %} <img class="check-icon" src="{{ 'Red-x.svg' | asset_url }}"> {% endcomment %}
+            <img class="check-icon" src="{{ 'Check.svg' | asset_url }}"> <strong>Drug-Free</strong>
+          </li>
+          {% comment %} <li>
+            <strong>Immediate Relief</strong> – Place this patch wherever you feel pain and experience relief in less than 60 seconds.
+          </li> {% endcomment %}
+          <li>
+            <img class="check-icon" src="{{ 'Check.svg' | asset_url }}"> <strong>Chemical-Free</strong> 
+          </li>
+          <li>
+            <img class="check-icon" src="{{ 'Check.svg' | asset_url }}"> <strong>Wire-free</strong> 
+          </li>
+          <li>
+            <img class="check-icon" src="{{ 'Check.svg' | asset_url }}"> <strong>Lasting Relief</strong>
+          </li>
+        </ul>
+        
+      </div>
+
+    </div>
+    {% comment %} <div class="safeGrid">
+      <img class="usaSafe" src="{{ 'newGGrid.svg' | asset_url }}" alt="Green Check"/>
+      <img class="usaMobile" src="{{ 'newGGrid.svg' | asset_url }}" alt="Green Check"/>
+    </div> {% endcomment %}
+
+{% render "our-guarantees" %}
+
+{% render "landing-about-video" %}
+
+{% render "how-it-works-snip" %}
+
+{% render "landing-reviews" %}
+
+{% render 'landing-faq' %}
+
+{% render 'get-moving-again' %}
+
+
+{% assign thecollection = collections.flukemaster.products %}
+{% comment %} {% render 'choose-package-landing-ptl-network', thecollection: thecollection %} {% endcomment %}
+{% render 'choose-package-landing-no-color-pick', thecollection: thecollection %}
+
+
+
+
+{% render 'bundle49-footer' %}
+
+</div>
+
+

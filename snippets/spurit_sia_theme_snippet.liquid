@@ -1,0 +1,42 @@
+  {%- assign w3_script_type = '' -%}
+  {%- assign w3_css_type = '' -%}
+  {%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {%- assign w3_script_type = ' type="lazyJs"' -%}
+      {%- assign w3_css_type = ' data-' -%}
+  {%- endunless -%}
+
+
+<script {{ w3_script_type }}>
+  if(typeof(Spurit) === 'undefined'){
+    var Spurit = {};
+  }
+  if(!Spurit.InstallmentPayments){
+    Spurit.InstallmentPayments = {};
+  }
+  if(!Spurit.InstallmentPayments.snippet){
+    Spurit.InstallmentPayments.snippet = {};
+  }
+  Spurit.InstallmentPayments.snippet.shopHash = '43caba8152f1a9a83accefb283787183';
+  Spurit.InstallmentPayments.snippet.productId = +'{{ product.id }}';
+  Spurit.InstallmentPayments.snippet.productPrice = +'{{ product.price }}';
+  Spurit.InstallmentPayments.snippet.productCollections = [
+      {% if product != null %}
+          {% for collection in product.collections %}
+            {{ collection.id }},
+          {% endfor %}
+      {% endif %}
+  ];
+
+
+  if (typeof(Spurit.globalSnippet) === 'undefined') {
+      Spurit.globalSnippet = {
+          shop_currency: '{{ shop.currency }}',
+          money_format: '{{ shop.money_format }}',
+          cart: {{cart | json }},
+          customer_id: '{{ customer.id }}'
+      };
+  }
+</script>
+
+    <script {{ w3_script_type }}  src="https://cdn-spurit.com/shopify-apps/installment-payments/common.js"></script>
+    <link href="https://cdn-spurit.com/shopify-apps/installment-payments/common.css" rel="stylesheet" type="text/css" media="all">

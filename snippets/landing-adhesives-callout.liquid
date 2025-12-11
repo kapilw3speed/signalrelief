@@ -1,0 +1,31 @@
+<div class="container-fluid index-section--flush index-section " style="width: 100%;" >
+  <div class="row align-items-center primary-row" style="">
+
+    <div class="col-sm-8 order-sm-8" style="  padding-bottom: 1em; padding-top: 1em;">
+    
+      <div class="d-flex flex-align-center" >
+        <div style="max-width: 800px;">
+          <h3 style="color: white;">Already have a patch?</h3>
+          <p>Restock on the adhesives so you can easily keep it on the point of discomfort.</p>
+        </div>
+        
+      </div>
+    </div>
+    <div class="col-sm-4">
+              {% for product in collections.adhesives.products limit:1 %}
+              
+                <h3 href="{{ product.url | within: collection }}">{{ product.title }}</h3>
+                
+                {% for image in product.images limit:1 %}
+                <img class="" style="border-radius: 10px; margin: .5em 0; max-width: 100%;" src='{{ image | img_url: "large" }}' alt="patch adhesives"/>
+                {% endfor %} 
+                <div  >{{ product.price | money }}</div>
+                <form action="/cart/add" method="post">
+                    <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+                    <input style="background: white; color: #00659c;" type="submit" value="ORDER NOW" class="blueOrderBtn" id="testpone" onclick="cartHop()"/>
+                </form>
+              
+              {% endfor %} 
+    </div>
+  </div>
+</div>
