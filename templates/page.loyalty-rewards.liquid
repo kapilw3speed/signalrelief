@@ -1,2 +1,9 @@
-<script src="https://cdn-widgetsrepository.yotpo.com/v1/loader/z6fiDxZwXy_S1fc7K_NZvQ" async></script>
+  {%- assign w3_script_type = '' -%}
+  {%- assign w3_css_type = '' -%}
+  {%- unless request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+      {%- assign w3_script_type = ' type="lazyJs"' -%}
+      {%- assign w3_css_type = ' data-' -%}
+  {%- endunless -%}
+
+<script  {{ w3_script_type }} src="https://cdn-widgetsrepository.yotpo.com/v1/loader/z6fiDxZwXy_S1fc7K_NZvQ" async></script>
 <div class="yotpo-widget-instance" data-yotpo-instance-id="175824"></div>
